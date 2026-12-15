@@ -7,45 +7,42 @@
 <meta name="referrer" content="no-referrer">
 <title>QRA Cirugía Vascular</title>
 <meta name="description" content="Accesos directos a portales hospitalarios, laboratorio e imagenología.">
-<meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E131B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#123E74">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="QRA Vascular">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#194E90;
+    --navy-deep:#0E2C55;
     --teal:#007FA8;
     --magenta:#C92B66;
-    --bg:#F4F6F9;
+    --bg:#F3F5F9;
     --surface:#FFFFFF;
-    --ink:#1E2633;
-    --muted:#667085;
-    --faint:#98A2B3;
-    --line:#E4E8EF;
-    --tint:#EEF3FA;
-    --ico:#194E90;
-    --shadow:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.03);
-    --radius:14px;
+    --ink:#1B2433;
+    --muted:#5F6B7E;
+    --faint:#97A1B2;
+    --line:#E3E8F0;
+    --hover:#F1F4F9;
+    --shadow:0 1px 2px rgba(15,35,70,.05), 0 8px 24px -12px rgba(15,35,70,.12);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0E131B;
-      --surface:#151C27;
-      --ink:#E7ECF3;
-      --muted:#97A3B6;
+      --bg:#0B111A;
+      --surface:#121A26;
+      --ink:#E8EDF4;
+      --muted:#9AA6B8;
       --faint:#66748A;
-      --line:#243042;
-      --tint:#1C2738;
-      --ico:#8FB4E6;
-      --shadow:none;
+      --line:#222E40;
+      --hover:#192334;
+      --shadow:0 1px 0 rgba(255,255,255,.03) inset;
     }
   }
   *{box-sizing:border-box}
@@ -56,129 +53,164 @@
     color:var(--ink);
     font:15px/1.4 'Inter',system-ui,-apple-system,sans-serif;
     -webkit-font-smoothing:antialiased;
-    padding-bottom:env(safe-area-inset-bottom);
   }
   button{font:inherit;color:inherit}
-  :focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  :focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  [hidden]{display:none !important}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* Encabezado */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(28px + env(safe-area-inset-top)) 0 18px}
-  .brand{display:flex;align-items:center;gap:14px}
-  .burst{width:46px;height:46px;flex:none;animation:spin 120s linear infinite}
+  /* ===== Encabezado de marca ===== */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(90% 120% at 88% 40%, rgba(0,127,168,.35) 0%, rgba(0,127,168,0) 55%),
+      linear-gradient(160deg,#1C5AA4 0%,#194E90 38%,#0E2C55 100%);
+    padding:calc(26px + env(safe-area-inset-top)) 0 64px;
+  }
+  .hero-burst{position:absolute;right:-150px;top:50%;width:500px;height:500px;margin-top:-230px;pointer-events:none}
+  .hero-burst svg{width:100%;height:100%;opacity:.38;animation:spin 200s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .wordmark{font:800 26px/1 'Poppins',sans-serif;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
-  .wordmark i{font-style:normal;color:var(--teal);font-size:.42em}
-  .tag{font:600 10.5px/1 'Poppins',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-  @media (prefers-color-scheme: dark){ .wordmark{color:#E7ECF3} }
+  .hero .wrap{position:relative}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wordmark{display:flex;align-items:baseline;gap:12px}
+  .wordmark b{font:800 26px/1 'Poppins',sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:5px}
+  .wordmark b i{font-style:normal;color:#5CC3DE;font-size:.42em}
+  .wordmark span{font:600 10.5px/1 'Poppins',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .greet{margin:40px 0 0;font:600 32px/1.15 'Poppins',sans-serif;letter-spacing:-.015em}
+  .date{margin:8px 0 0;color:rgba(255,255,255,.72);font-size:15px}
 
-  .lock-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+  .lock-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .lock-btn svg{width:15px;height:15px;stroke:currentColor}
-  .lock-btn:hover{color:var(--ink);border-color:var(--faint)}
-  .lock-btn[data-abierto="1"]{color:var(--teal)}
+  .lock-btn:hover{background:rgba(255,255,255,.18)}
+  .lock-btn[data-abierto="1"]{background:rgba(92,195,222,.22);border-color:rgba(92,195,222,.5)}
 
-  /* Buscador */
-  .search-bar{position:sticky;top:0;z-index:5;padding:10px 0 14px;background:linear-gradient(var(--bg) 78%,transparent)}
-  .search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px 0 14px;height:46px;box-shadow:var(--shadow)}
+  /* ===== Buscador flotante ===== */
+  .search{
+    position:relative;z-index:2;margin-top:-28px;
+    display:flex;align-items:center;gap:12px;height:56px;padding:0 16px 0 18px;
+    background:var(--surface);border-radius:16px;border:1px solid var(--line);
+    box-shadow:0 12px 32px -14px rgba(14,44,85,.35);
+  }
   .search:focus-within{border-color:var(--navy)}
-  .search svg{width:18px;height:18px;flex:none;stroke:var(--faint)}
+  .search svg{width:20px;height:20px;flex:none;stroke:var(--faint)}
   .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;height:100%}
   .search input::placeholder{color:var(--faint)}
   .search input::-webkit-search-cancel-button{display:none}
-  .hint{font:500 11.5px/1 'Inter',sans-serif;color:var(--faint);white-space:nowrap}
-  .hint kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:3px 6px;margin-right:4px;color:var(--muted)}
+  .hint{font:500 12px/1 'Inter',sans-serif;color:var(--faint);white-space:nowrap}
+  .hint kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:3px 6px;margin-right:5px;color:var(--muted)}
   @media (hover:none){ .hint{display:none} }
 
-  /* Bloques por institución */
-  .panels{columns:2 400px;column-gap:16px}
-  .panel{break-inside:avoid;margin:0 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .panel-head{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;min-height:62px}
-  .plate{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:4px 6px;margin-left:-6px}
-  .plate img{display:block;width:auto}
-  .panel-head h2{margin:0;font:600 15px/1.25 'Inter',sans-serif;color:var(--ink)}
-  .panel-head .burst-sm{width:34px;height:34px;flex:none}
-  .rows{list-style:none;margin:0;padding:0 6px 6px}
-  .row{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:0;background:none;border-radius:10px;position:relative;text-align:left;cursor:pointer;transition:background .12s}
-  .rows li + li .row::before{content:"";position:absolute;left:58px;right:10px;top:0;border-top:1px solid var(--line)}
-  .row:hover,.row.is-active{background:var(--tint)}
-  .row:hover::before,.row.is-active::before{border-color:transparent}
-  .rows li:has(.row:hover) + li .row::before,.rows li:has(.is-active) + li .row::before{border-color:transparent}
-  .ico{width:36px;height:36px;flex:none;border-radius:9px;background:var(--tint);display:grid;place-items:center}
-  .row:hover .ico,.row.is-active .ico{background:var(--surface)}
-  .ico svg{width:19px;height:19px;stroke:var(--ico)}
-  .txt{flex:1;min-width:0}
-  .lbl{display:block;font-weight:600;font-size:15px}
-  .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .go{width:16px;height:16px;flex:none;stroke:var(--faint);transition:transform .15s,stroke .15s}
-  .row:hover .go,.row.is-active .go{stroke:var(--magenta);transform:translate(2px,-2px)}
-  .row.is-active{box-shadow:inset 3px 0 0 var(--magenta)}
-  .row.locked .lbl,.row.locked .ico svg{opacity:.55}
-  .row.locked .go{transform:none}
-  .row.locked:hover .go,.row.locked.is-active .go{stroke:var(--ink);transform:none}
+  /* ===== Bloques por institución ===== */
+  .grid{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 0}
+  .sec{
+    flex:var(--n) 1 calc(var(--n) * 104px + 40px);min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:16px 14px 12px;
+  }
+  .sec-head{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px;margin-bottom:10px}
+  .sec-head img{display:block;width:auto;max-width:160px}
+  .sec-head h2{margin:0;font:600 14px/1.2 'Inter',sans-serif;color:var(--ink)}
+  .sec-head .mini{width:30px;height:30px;flex:none}
+  @media (prefers-color-scheme: dark){
+    .sec-head .plate{background:#fff;border-radius:8px;padding:3px 6px}
+  }
+
+  .tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+  .tile{
+    display:flex;flex-direction:column;align-items:center;gap:9px;
+    padding:12px 4px 10px;border:0;background:none;border-radius:14px;cursor:pointer;
+    transition:background .15s;
+  }
+  .tile:hover,.tile.is-active{background:var(--hover)}
+  .tile.is-active{box-shadow:0 0 0 2px var(--magenta) inset}
+  .app{
+    position:relative;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--c1),var(--c2));
+    box-shadow:0 8px 16px -8px var(--c2), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .app svg{width:28px;height:28px;stroke:#fff}
+  .tile:hover .app,.tile.is-active .app{transform:translateY(-2px);box-shadow:0 12px 20px -8px var(--c2), inset 0 1px 0 rgba(255,255,255,.28)}
+  .lbl{font:500 13px/1.25 'Inter',sans-serif;text-align:center;max-width:110px;color:var(--ink)}
+  .badge{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:0 2px 6px rgba(15,35,70,.25)}
+  .badge svg{width:12px;height:12px;stroke:var(--ink)}
+  .tile.locked .app{filter:saturate(.25) brightness(1.08);opacity:.7}
+  .tile.locked .lbl{color:var(--muted)}
 
   .empty{color:var(--muted);text-align:center;padding:40px 0;margin:0}
-  footer{color:var(--faint);font-size:12px;text-align:center;padding:12px 0 32px}
+  footer{color:var(--faint);font-size:12px;text-align:center;padding:28px 0 calc(32px + env(safe-area-inset-bottom))}
 
-  /* Diálogo de contraseña */
-  dialog{border:0;padding:0;border-radius:16px;background:var(--surface);color:var(--ink);width:min(360px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(16,24,40,.28)}
-  dialog::backdrop{background:rgba(14,19,27,.45);backdrop-filter:blur(2px)}
-  .dlg{padding:22px}
-  .dlg h3{margin:0 0 4px;font:600 17px/1.3 'Inter',sans-serif}
+  /* ===== Diálogo de contraseña ===== */
+  dialog{border:0;padding:0;border-radius:20px;background:var(--surface);color:var(--ink);width:min(360px,calc(100vw - 32px));box-shadow:0 30px 70px rgba(14,44,85,.35)}
+  dialog::backdrop{background:rgba(11,17,26,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .dlg{padding:24px}
+  .dlg .mini{width:40px;height:40px;display:block;margin-bottom:14px}
+  .dlg h3{margin:0 0 4px;font:600 18px/1.3 'Poppins',sans-serif}
   .dlg p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
-  .dlg input[type=password]{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+  .dlg input[type=password]{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
   .dlg input[type=password]:focus{outline:0;border-color:var(--navy)}
   .dlg .err{color:var(--magenta);font-size:13px;min-height:18px;margin:8px 0 2px}
   .dlg label.rec{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:4px 0 18px;cursor:pointer}
   .dlg .acts{display:flex;justify-content:flex-end;gap:8px}
-  .btn{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500}
+  .btn{height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500}
   .btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
   .btn.pri:hover{background:#123C70}
   .btn[disabled]{opacity:.6;cursor:default}
 
-  @media (max-width:520px){
+  @media (max-width:600px){
     .wrap{padding:0 16px}
-    .top{padding-top:calc(20px + env(safe-area-inset-top))}
-    .panels{columns:1}
+    .hero{padding-bottom:58px}
+    .hero-burst{width:340px;height:340px;margin-top:-150px;right:-150px}
     .hint{display:none}
+    .greet{font-size:26px;margin-top:30px}
+    .date{font-size:14px}
+    .wordmark span{display:none}
     .lock-btn span{display:none}
     .lock-btn{width:36px;padding:0;justify-content:center}
+    .grid{gap:12px}
+    .sec{flex:1 1 100%;padding:14px 10px 10px}
+    .sec[data-pocos]{flex:0 1 calc(50% - 6px)}
+    .sec:not([data-pocos]) .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .sec-head{height:36px;margin-bottom:6px}
+    .app{width:58px;height:58px;border-radius:17px}
+    .lbl{font-size:12.5px}
   }
   @media (prefers-reduced-motion: reduce){
-    .burst{animation:none}
-    .row,.go{transition:none}
+    .hero-burst svg{animation:none}
+    .app,.tile{transition:none}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <svg class="burst" viewBox="0 0 120 120" aria-hidden="true"><use href="#burst"/></svg>
-      <div>
-        <div class="wordmark">Q<i>●</i>RA</div>
-        <div class="tag">Cirugía Vascular</div>
-      </div>
+<header class="hero">
+  <div class="hero-burst" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#burst"/></svg></div>
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="wordmark"><b>Q<i>●</i>RA</b><span>Cirugía Vascular</span></div>
+      <button class="lock-btn" id="lockBtn" type="button"></button>
     </div>
-    <button class="lock-btn" id="lockBtn" type="button"></button>
-  </header>
-
-  <div class="search-bar">
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <span class="sr-only">Buscar acceso</span>
-      <input id="q" type="search" placeholder="Buscar acceso…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-      <span class="hint" id="hint"><kbd>/</kbd>buscar</span>
-    </label>
+    <h1 class="greet" id="greet">Hola</h1>
+    <p class="date" id="date"></p>
   </div>
+</header>
 
-  <main class="panels" id="panels" aria-live="polite"></main>
+<div class="wrap">
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span class="sr-only">Buscar acceso</span>
+    <input id="q" type="search" placeholder="Buscar acceso…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <span class="hint" id="hint"><kbd>/</kbd>buscar</span>
+  </label>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
   <p class="empty" id="empty" hidden></p>
   <footer>Q·RA Cirugía Vascular</footer>
 </div>
 
 <dialog id="dlg">
   <form class="dlg" id="dlgForm" method="dialog">
+    <svg class="mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#burst"/></svg>
     <h3>Accesos protegidos</h3>
     <p>Introduce la contraseña para ver los accesos con datos sensibles.</p>
     <input type="text" name="username" value="QRA Vascular" autocomplete="username" hidden>
@@ -209,13 +241,13 @@
 const INSTITUCIONES = [
   {
     id:'hdlv', nombre:'Hospital de los Valles', siglas:'HDLV',
-    logo:'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png', logoAlto:46, logoIncluyeNombre:false,
+    logo:'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png', logoAlto:40, logoIncluyeNombre:false,
     accesos:[
       { nombre:'Historia clínica', detalle:'SISHOS', icono:'ficha', url:'https://ahmi.hospitaldelosvalles.med.ec/sishos/index.xhtml' },
       { nombre:'Laboratorio', detalle:'Resultados · Orion Labs', icono:'lab', protegido:'lab' },
       { nombre:'Guardias', detalle:'Cuadro de turnos', icono:'calendario', protegido:'guardias', claves:'turnos cuadro' },
       { nombre:'Honorarios', detalle:'Liquidación de honorarios médicos', icono:'recibo', protegido:'honorarios' },
-      { nombre:'Bitácora de pacientes', detalle:'Registro compartido', icono:'lista', protegido:'bitacora', claves:'pacientes ingresos' },
+      { nombre:'Bitácora', detalle:'Bitácora de pacientes', icono:'lista', protegido:'bitacora', claves:'pacientes ingresos registro' },
     ]
   },
   {
@@ -223,12 +255,12 @@ const INSTITUCIONES = [
     accesos:[
       { nombre:'Reliv', detalle:'Historia clínica y facturación', icono:'pulso', url:'https://reliv.app/', claves:'facturas agenda' },
       { nombre:'Lista de espera', detalle:'LEQ · Contabilidad', icono:'lista', protegido:'leq', claves:'leq quirurgica pendientes' },
-      { nombre:'Calculadora de honorarios', detalle:'Tarifario MSP · CPT', icono:'calculadora', url:'https://josechiriboga89.github.io/honorarios-vascular/', claves:'cpt tarifario planilla preautorizacion' },
+      { nombre:'Calculadora CPT', detalle:'Calculadora de honorarios · Tarifario MSP', icono:'calculadora', url:'https://josechiriboga89.github.io/honorarios-vascular/', claves:'honorarios tarifario planilla preautorizacion' },
     ]
   },
   {
     id:'sime', nombre:'SIME', siglas:'SIME',
-    logo:'https://sime.com.ec/hubfs/Marca_SIME_2025_400px.png', logoAlto:48, logoIncluyeNombre:true,
+    logo:'https://sime.com.ec/hubfs/Marca_SIME_2025_400px.png', logoAlto:44, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Fichas médicas', detalle:'Historia clínica', icono:'ficha', url:'https://fichasmedicas.sime.com.ec/' },
       { nombre:'Agenda', detalle:'Horarios y pacientes citados', icono:'calendario', url:'https://hclinica.simeusfq.com/', claves:'horarios citas' },
@@ -236,7 +268,7 @@ const INSTITUCIONES = [
   },
   {
     id:'metro', nombre:'Hospital Metropolitano', siglas:'HM',
-    logo:'https://www.hospitalmetropolitano.org/img/public/logo-big.svg', logoAlto:32, logoIncluyeNombre:true,
+    logo:'https://www.hospitalmetropolitano.org/img/public/logo-big.svg', logoAlto:28, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Portal médico', detalle:'Ingreso de médicos', icono:'ingreso', url:'https://medicos.hospitalmetropolitano.org/ingreso' },
       { nombre:'Imágenes', detalle:'Visor de estudios', icono:'imagen', url:'https://imagen.hmetro.med.ec/zfp', claves:'rx tac resonancia' },
@@ -244,15 +276,27 @@ const INSTITUCIONES = [
   },
   {
     id:'skn', nombre:'Grupo SKN', siglas:'SKN',
-    logo:'https://www.skn.ec/wp-content/uploads/2021/12/skn-logo.png', logoAlto:36, logoIncluyeNombre:true,
+    logo:'https://www.skn.ec/wp-content/uploads/2021/12/skn-logo.png', logoAlto:32, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Imágenes', detalle:'Portal médico de resultados', icono:'imagen', url:'https://medicos.skn.ec/portal/', claves:'rx tac resonancia eco' },
     ]
   },
 ];
 
-const BOVEDA = /*BOVEDA*/{"v": 1, "iter": 310000, "salt": "QFB/uyXu6DJR+udx0XkkDQ==", "iv": "sozYMir3lLznq0lJ", "ct": "FcYoVCQ2jMtOQNZo6xkGPaJTSYdnp+lhAp0WCvy4DmNa1OuIUG1tSJR/3fC0QmDDMSPssmtyOBAvtmtrnRfdPi6PXPE0xAvDZvm/V6On+ypH+gtUEKvdYzmK46FN/ejhRTNGTsnRMbdIWh9yFCStTb/z/X/JH7yvd0+PS63Fex+OijeWUSWL1JrJel4tHWBUXA2sB8xwZP3IG8NhDauHnXw8f35qia8JQ/t9APNl94URUPlLwDoaO7o6D+tAWURWJ7qg9Z7yrWum7kS6XBY6rkcLCTME3iWGh+XKRqlTfuCX5oSkysLtPS4ywV1EmhJq3olrNU5a7xTMU/L+do8VRx8kurkW62P50Uuk9yfiX2aBHepKxsMki6koTZRtYs+3A0TgkaP+2x/jRH/IvBjTiZdPJG/41IpAXDt3Gdr9IHLH0nKBy8n3XkM8HoNxQyzjAk4MpkAbNe7c0Z8jbqd59w19RLuMWJCNohziX29bP94ehFngaYCNV/D+lw4dZNh5I9pnjEwKvm2AxzMvzDAsJar8jnl4z9kpL9hxwBITdg7FjbNnYl6+SGrkTDwJBbqgiZwvfygxiy9dggh8MkryIyzUIeVaVo6E96VTiwDgZ0FP03UC7m1jQy8sMce29HG82AUFOQ=="}/*FIN*/;
+const BOVEDA = /*BOVEDA*/{"v": 1, "iter": 310000, "salt": "6xll0mtS/PJj/kGirPLVZg==", "iv": "yegJp/WZ+W6b+IUv", "ct": "0boj6+8voIVrYRj96z4+ZJzZyW7sfs8OX6UJRR3OZLJMtCNVqQJcjoOkXQ0EKvG1Q4XWGzxigNKY9bOyczQI9J4QrwBeO3m/COirkU1AnnNIoGaU9wzmn5DOxT/rE5SSwlmxZn/BYUgHCxPwKSGI0ZBK4jBASPEwUCRNx7XdbTNwpMAPCs6yNH1lAsXWmfFxr6WpJ8gKf7YM7tJSPpqMqdrfx3CMjVkF+N2SycGKuVGOhbELQ/TbQmo7eulvm2Izf4tERezY+bEyWh9zyWyDOO+vjlWsCr/eNv/HuTudKemXOxEL8omaXKBGjKArEHr5/CSNYGWSIAMj465PrYNDx7VGrAJb1NqzgdVOMgEcd3cqUWGcLA6B6fsAkva+HqC+KgwyLIxK4GIx6K2m0WOWQOIfq5zorukyrHYtqSrC2ZOBpr8vE43rrRzqXsIFLTxJEG5cgBQBoRtLQ/WAd4rj4OIxJoZCA8yD3KVY5wmrOUTgf02wunmqwkdXT+QvAe8ER9qgxgVZScnW+TqALRe7Jj52GFGUJYkswGsTadCFbcQ59Yn0y9wlGdcbEbc43Anv+KfDY97MMJDq/JhwQ8BvV5pjPGQRrk0JArub7TkPVv/8UO3tcIQOviT1wxYlI0cIodHNag=="}/*FIN*/;
 
+/* Color por función (el mismo en todas las instituciones) */
+const COLORES = {
+  ficha:['#2A6BC0','#143F78'],      // historia clínica, portales
+  ingreso:['#2A6BC0','#143F78'],
+  lab:['#13A3CC','#006F94'],        // laboratorio
+  imagen:['#8A78B5','#55457A'],     // imágenes
+  calendario:['#5CC3DE','#2287AA'], // agenda, guardias
+  recibo:['#DE4B82','#A61E52'],     // finanzas
+  calculadora:['#DE4B82','#A61E52'],
+  lista:['#4A5B78','#27354D'],      // listas de pacientes
+  pulso:['#C24C8E','#6E3A8A'],      // Reliv
+};
 const ICONOS = {
   ficha:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
   lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>',
@@ -266,11 +310,17 @@ const ICONOS = {
   candado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   abierto:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.9"/>',
 };
-const svg = (d, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const flecha = svg('<path d="M7 17L17 7M9 7h8v8"/>','go');
-const candado = svg(ICONOS.candado,'go');
+const svg = (d, w=1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+/* ===== Saludo y fecha ===== */
+(() => {
+  const d = new Date(), h = d.getHours();
+  document.getElementById('greet').textContent = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
+  const f = d.toLocaleDateString('es-EC', { weekday:'long', day:'numeric', month:'long' });
+  document.getElementById('date').textContent = f.charAt(0).toUpperCase() + f.slice(1);
+})();
 
 /* ===== Bóveda (enlaces protegidos) ===== */
 const MEM = 'qra-consola-llave';
@@ -302,17 +352,16 @@ function bloquear(){
 }
 
 /* ===== Pintar ===== */
-const panelsEl = document.getElementById('panels');
+const gridEl = document.getElementById('grid');
 const emptyEl = document.getElementById('empty');
 const q = document.getElementById('q');
 const lockBtn = document.getElementById('lockBtn');
 const hayProtegidos = INSTITUCIONES.some(i => i.accesos.some(a => a.protegido));
-
-function urlDe(a){ return a.url || (secretos && secretos[a.protegido]) || ''; }
+const urlDe = a => a.url || (secretos && secretos[a.protegido]) || '';
 
 function cabecera(inst){
   if(inst.propio){
-    return `<svg class="burst-sm" viewBox="0 0 120 120" aria-hidden="true"><use href="#burst"/></svg><h2>${esc(inst.nombre)}</h2>`;
+    return `<svg class="mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#burst"/></svg><h2>${esc(inst.nombre)}</h2>`;
   }
   const titulo = `<h2 class="${inst.logoIncluyeNombre ? 'sr-only' : ''}">${esc(inst.nombre)}</h2>`;
   return `<span class="plate"><img src="${esc(inst.logo)}" alt="" style="height:${inst.logoAlto}px" referrerpolicy="no-referrer"></span>${titulo}`;
@@ -321,24 +370,26 @@ function cabecera(inst){
 const ACCESOS = [];
 function render(){
   ACCESOS.length = 0;
-  panelsEl.innerHTML = INSTITUCIONES.map(inst => {
-    const filas = inst.accesos.map(a => {
-      if(!a.url && !(a.protegido && BOVEDA)) return '';
+  gridEl.innerHTML = INSTITUCIONES.map(inst => {
+    const visibles = inst.accesos.filter(a => a.url || (a.protegido && BOVEDA));
+    if(!visibles.length) return '';
+    const tiles = visibles.map(a => {
       const i = ACCESOS.push(a) - 1;
       const bloqueado = !urlDe(a);
+      const [c1, c2] = COLORES[a.icono] || COLORES.ficha;
       const buscable = norm([inst.nombre, inst.siglas, a.nombre, a.detalle, a.claves||''].join(' '));
-      return `<li><button type="button" class="row${bloqueado ? ' locked' : ''}" data-i="${i}" data-k="${esc(buscable)}"${bloqueado ? ' aria-label="' + esc(a.nombre) + ' (protegido)"' : ''}>
-        <span class="ico">${svg(ICONOS[a.icono]||ICONOS.ficha)}</span>
-        <span class="txt"><span class="lbl">${esc(a.nombre)}</span><span class="sub">${esc(a.detalle)}</span></span>${bloqueado ? candado : flecha}</button></li>`;
+      const etiqueta = `${a.nombre} · ${inst.nombre}${bloqueado ? ' (protegido)' : ''}`;
+      return `<button type="button" class="tile${bloqueado ? ' locked' : ''}" data-i="${i}" data-k="${esc(buscable)}" aria-label="${esc(etiqueta)}" title="${esc(a.detalle)}">
+        <span class="app" style="--c1:${c1};--c2:${c2}">${svg(ICONOS[a.icono]||ICONOS.ficha)}${bloqueado ? `<span class="badge">${svg(ICONOS.candado, 2.2)}</span>` : ''}</span>
+        <span class="lbl">${esc(a.nombre)}</span></button>`;
     }).join('');
-    if(!filas) return '';
-    return `<section class="panel" data-id="${inst.id}"><header class="panel-head">${cabecera(inst)}</header><ul class="rows">${filas}</ul></section>`;
+    return `<section class="sec" style="--n:${visibles.length}" data-id="${inst.id}"${visibles.length <= 2 ? ' data-pocos' : ''}><header class="sec-head">${cabecera(inst)}</header><div class="tiles">${tiles}</div></section>`;
   }).join('');
 
   // Si un logo no carga, se muestra el nombre de la institución en texto
-  panelsEl.querySelectorAll('.plate img').forEach(img => {
+  gridEl.querySelectorAll('.plate img').forEach(img => {
     const fallo = () => {
-      const h2 = img.closest('.panel-head').querySelector('h2');
+      const h2 = img.closest('.sec-head').querySelector('h2');
       h2.classList.remove('sr-only');
       img.parentElement.remove();
     };
@@ -348,21 +399,18 @@ function render(){
 
   lockBtn.hidden = !(hayProtegidos && BOVEDA);
   lockBtn.dataset.abierto = secretos ? '1' : '0';
-  lockBtn.innerHTML = secretos
-    ? svg(ICONOS.abierto) + '<span>Bloquear</span>'
-    : svg(ICONOS.candado) + '<span>Desbloquear</span>';
+  lockBtn.innerHTML = secretos ? svg(ICONOS.abierto) + '<span>Bloquear</span>' : svg(ICONOS.candado) + '<span>Desbloquear</span>';
   lockBtn.setAttribute('aria-label', secretos ? 'Bloquear accesos protegidos' : 'Desbloquear accesos protegidos');
 }
 
 function abrir(i){
-  const a = ACCESOS[i];
-  const u = urlDe(a);
+  const u = urlDe(ACCESOS[i]);
   if(u) window.open(u, '_blank', 'noopener,noreferrer');
   else pedirClave(i);
 }
-panelsEl.addEventListener('click', e => {
-  const r = e.target.closest('.row');
-  if(r) abrir(+r.dataset.i);
+gridEl.addEventListener('click', e => {
+  const t = e.target.closest('.tile');
+  if(t) abrir(+t.dataset.i);
 });
 
 /* ===== Diálogo ===== */
@@ -395,8 +443,8 @@ document.getElementById('dlgForm').addEventListener('submit', async e => {
     const objetivo = pendiente;
     render(); filtrar();
     if(objetivo !== null){
-      const r = panelsEl.querySelector(`.row[data-i="${objetivo}"]`);
-      if(r){ r.focus(); r.classList.add('is-active'); }
+      const t = gridEl.querySelector(`.tile[data-i="${objetivo}"]`);
+      if(t){ t.focus(); t.classList.add('is-active'); }
     }
   }catch(_){
     err.textContent = 'Contraseña incorrecta.';
@@ -406,48 +454,46 @@ document.getElementById('dlgForm').addEventListener('submit', async e => {
   }
 });
 
-/* ===== Búsqueda: filtra, Enter abre el primero, ↑/↓ para moverse, Esc limpia ===== */
+/* ===== Búsqueda: filtra, Enter abre el primero, flechas para moverse, Esc limpia ===== */
 let activo = -1;
-const visibles = () => [...panelsEl.querySelectorAll('.row')].filter(r => !r.closest('li').hidden && !r.closest('.panel').hidden);
+const visiblesTiles = () => [...gridEl.querySelectorAll('.tile')].filter(t => !t.hidden && !t.closest('.sec').hidden);
 
 function marcar(i){
-  const filas = visibles();
-  filas.forEach(r => r.classList.remove('is-active'));
-  activo = filas.length ? Math.max(0, Math.min(i, filas.length - 1)) : -1;
-  if(activo >= 0){
-    filas[activo].classList.add('is-active');
-    filas[activo].scrollIntoView({ block:'nearest' });
-  }
+  const ts = visiblesTiles();
+  ts.forEach(t => t.classList.remove('is-active'));
+  activo = ts.length ? Math.max(0, Math.min(i, ts.length - 1)) : -1;
+  if(activo >= 0){ ts[activo].classList.add('is-active'); ts[activo].scrollIntoView({ block:'nearest' }); }
 }
 
 function filtrar(){
   const t = norm(q.value.trim());
   const terms = t.split(/\s+/).filter(Boolean);
-  panelsEl.querySelectorAll('.panel').forEach(p => {
-    let alguno = false;
-    p.querySelectorAll('.row').forEach(r => {
-      const ok = terms.every(w => r.dataset.k.includes(w));
-      r.closest('li').hidden = !ok;
-      if(ok) alguno = true;
+  gridEl.querySelectorAll('.sec').forEach(s => {
+    let n = 0;
+    s.querySelectorAll('.tile').forEach(tile => {
+      const ok = terms.every(w => tile.dataset.k.includes(w));
+      tile.hidden = !ok;
+      if(ok) n++;
     });
-    p.hidden = !alguno;
+    s.hidden = n === 0;
+    s.style.setProperty('--n', n || 1);
   });
-  const hay = visibles().length > 0;
+  const hay = visiblesTiles().length > 0;
   emptyEl.hidden = hay;
   if(!hay) emptyEl.textContent = `Sin resultados para «${q.value.trim()}».`;
   document.getElementById('hint').innerHTML = t ? '<kbd>Enter</kbd>abrir' : '<kbd>/</kbd>buscar';
-  if(t) marcar(0); else { panelsEl.querySelectorAll('.is-active').forEach(r => r.classList.remove('is-active')); activo = -1; }
+  if(t) marcar(0); else { gridEl.querySelectorAll('.is-active').forEach(x => x.classList.remove('is-active')); activo = -1; }
 }
 
 q.addEventListener('input', filtrar);
 q.addEventListener('keydown', e => {
-  const filas = visibles();
+  const ts = visiblesTiles();
   if(e.key === 'Enter'){
     e.preventDefault();
-    const f = filas[activo >= 0 ? activo : 0];
-    if(f) abrir(+f.dataset.i);
-  } else if(e.key === 'ArrowDown'){ e.preventDefault(); marcar(activo + 1); }
-  else if(e.key === 'ArrowUp'){ e.preventDefault(); marcar(activo - 1); }
+    const t = ts[activo >= 0 ? activo : 0];
+    if(t) abrir(+t.dataset.i);
+  } else if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){ if(q.value){ e.preventDefault(); marcar(activo + 1); } }
+  else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ if(q.value){ e.preventDefault(); marcar(activo - 1); } }
   else if(e.key === 'Escape'){ q.value = ''; filtrar(); q.blur(); }
 });
 document.addEventListener('keydown', e => {
