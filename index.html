@@ -8,6 +8,7 @@
 <title>QRA Cirugía Vascular</title>
 <meta name="description" content="Accesos directos a portales hospitalarios, laboratorio e imagenología.">
 <meta name="theme-color" content="#123E74">
+<meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -33,20 +34,8 @@
     --hover:#F1F4F9;
     --shadow:0 1px 2px rgba(15,35,70,.05), 0 8px 24px -12px rgba(15,35,70,.12);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0B111A;
-      --surface:#121A26;
-      --ink:#E8EDF4;
-      --muted:#9AA6B8;
-      --faint:#66748A;
-      --line:#222E40;
-      --hover:#192334;
-      --shadow:0 1px 0 rgba(255,255,255,.03) inset;
-    }
-  }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;color-scheme:light only;background:#F3F5F9}
   body{
     margin:0;
     background:var(--bg);
@@ -112,7 +101,6 @@
   .sec-logo{width:40px;height:40px;flex:none;border-radius:11px;overflow:hidden;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 1px 2px rgba(15,35,70,.06)}
   .sec-logo img{display:block;width:30px;height:30px;object-fit:contain}
   .sec-head h2{margin:0;font:600 15.5px/1.25 'Poppins',sans-serif;color:var(--ink);letter-spacing:-.005em}
-  @media (prefers-color-scheme: dark){ .sec-logo{border-color:transparent} }
 
   .tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
   .tile{
