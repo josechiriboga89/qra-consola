@@ -147,7 +147,8 @@
   .dlg .mini{width:44px;height:44px;display:block;margin-bottom:14px}
   .dlg h3{margin:0 0 4px;font:600 18px/1.3 'Poppins',sans-serif}
   .dlg p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
-  .dlg input[type=password]{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
+  .dlg input[type=password]{width:100%;height:56px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:600 24px/1 'Inter',sans-serif;letter-spacing:.6em;text-align:center;text-indent:.6em}
+  .dlg input[type=password]::placeholder{font-size:15px;font-weight:400;letter-spacing:normal;text-indent:0;color:var(--faint)}
   .dlg input[type=password]:focus{outline:0;border-color:var(--navy)}
   .dlg .err{color:var(--magenta);font-size:13px;min-height:18px;margin:8px 0 2px}
   .dlg label.rec{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:4px 0 18px;cursor:pointer}
@@ -213,9 +214,8 @@
   <form class="dlg" id="dlgForm" method="dialog">
     <img class="mini" src="logos/qra-estallido.png" alt="">
     <h3>Accesos protegidos</h3>
-    <p>Introduce la contraseña para ver los accesos con datos sensibles.</p>
-    <input type="text" name="username" value="QRA Vascular" autocomplete="username" hidden>
-    <input id="pw" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+    <p>Introduce tu PIN para ver los accesos con datos sensibles.</p>
+    <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="PIN de 4 dígitos" aria-label="PIN de 4 dígitos" required>
     <div class="err" id="err" role="alert"></div>
     <label class="rec"><input type="checkbox" id="rec" checked> Recordar en este dispositivo</label>
     <div class="acts">
@@ -276,7 +276,7 @@ const INSTITUCIONES = [
   },
 ];
 
-const BOVEDA = /*BOVEDA*/{"v": 1, "iter": 310000, "salt": "6xll0mtS/PJj/kGirPLVZg==", "iv": "yegJp/WZ+W6b+IUv", "ct": "0boj6+8voIVrYRj96z4+ZJzZyW7sfs8OX6UJRR3OZLJMtCNVqQJcjoOkXQ0EKvG1Q4XWGzxigNKY9bOyczQI9J4QrwBeO3m/COirkU1AnnNIoGaU9wzmn5DOxT/rE5SSwlmxZn/BYUgHCxPwKSGI0ZBK4jBASPEwUCRNx7XdbTNwpMAPCs6yNH1lAsXWmfFxr6WpJ8gKf7YM7tJSPpqMqdrfx3CMjVkF+N2SycGKuVGOhbELQ/TbQmo7eulvm2Izf4tERezY+bEyWh9zyWyDOO+vjlWsCr/eNv/HuTudKemXOxEL8omaXKBGjKArEHr5/CSNYGWSIAMj465PrYNDx7VGrAJb1NqzgdVOMgEcd3cqUWGcLA6B6fsAkva+HqC+KgwyLIxK4GIx6K2m0WOWQOIfq5zorukyrHYtqSrC2ZOBpr8vE43rrRzqXsIFLTxJEG5cgBQBoRtLQ/WAd4rj4OIxJoZCA8yD3KVY5wmrOUTgf02wunmqwkdXT+QvAe8ER9qgxgVZScnW+TqALRe7Jj52GFGUJYkswGsTadCFbcQ59Yn0y9wlGdcbEbc43Anv+KfDY97MMJDq/JhwQ8BvV5pjPGQRrk0JArub7TkPVv/8UO3tcIQOviT1wxYlI0cIodHNag=="}/*FIN*/;
+const BOVEDA = /*BOVEDA*/{"v": 1, "iter": 310000, "salt": "Wh+JwbiQATN1BqVjcT/atQ==", "iv": "Op69r31meCSAUdKz", "ct": "DftcqMu4SnX1N9YNTgFQUo2ACHK9m0LN9qm5o9DCS3Ir7kmprodXiisruMfk7xPf6mATjVienNQR9S9Feggkf5/kWtTm2hGh0m+9RC02+t/o3zGm45f8O9+dKjqGJ2REh4VJ22iOnetKqewy3XQFdwkIOJP2ctC0Nsi5Bh98ApkaXXlVQ6E9FRxVcatsSVDHggRFsS6D4SiwjuJ68GbPUpv6ePKtJLFV5JWfDmwqap4Z4kcFabURTQF4rz5y++42WzvGKxe2K+F9jT/RPNFapjH+ufwB2GPflNOHOe2urKNIAw4xESCP+q2sCV86nWjfv4F5mIwJmIv08z7F4HOaY5yPkttMB8X/HIeIzGjln5sIrK2VotKWfSkOFAfM5MrWC0QnCwbYrHzXtvM+m1x7yMkgbaABx5Tfy1LhG8McWKKh7I/Mib2SGgiSb5M7wzJFC3+6NTXOOYOBbu2I19N8msGH9gBIipPXeO+E0kx4PG73y91tMayp0+JRfrTvA7uEaNnpV/NsADi99lhryn+So9jAhOUUHneyt3iaAtXFDu8TrHQPyjK7AaBJ86i8kDWmMNVSMFoCPezy3rMQLEDPiJ+IcfLbn0G0OQPcuvgytxMTnfNfi6A+DphFDQ8I0YLJqgZVxg=="}/*FIN*/;
 
 /* Color por función (el mismo en todas las instituciones) */
 const COLORES = {
@@ -421,6 +421,10 @@ function pedirClave(i = null){
   pw.focus();
 }
 document.getElementById('cancel').addEventListener('click', () => dlg.close());
+pw.addEventListener('input', () => {
+  pw.value = pw.value.replace(/\D/g, '').slice(0, 4);
+  if(pw.value.length === 4 && !ok.disabled) document.getElementById('dlgForm').requestSubmit();
+});
 lockBtn.addEventListener('click', () => secretos ? bloquear() : pedirClave());
 document.getElementById('dlgForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -440,7 +444,7 @@ document.getElementById('dlgForm').addEventListener('submit', async e => {
       if(t){ t.focus(); t.classList.add('is-active'); }
     }
   }catch(_){
-    err.textContent = 'Contraseña incorrecta.';
+    err.textContent = 'PIN incorrecto.';
     pw.select();
   }finally{
     ok.disabled = false; ok.textContent = 'Desbloquear';
