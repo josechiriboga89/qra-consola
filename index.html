@@ -105,14 +105,20 @@
   .sec{
     flex:var(--n) 1 calc(var(--n) * 104px + 40px);min-width:0;
     background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
-    padding:16px 14px 12px;
+    padding:0 14px 12px;overflow:hidden;
   }
-  .sec-head{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px;margin-bottom:10px}
-  .sec-head img{display:block;width:auto;max-width:160px}
-  .sec-head h2{margin:0;font:600 14px/1.2 'Inter',sans-serif;color:var(--ink)}
-  .sec-head picture,.sec-head .qra{display:block;height:34px;width:auto}
+  /* Franja del logo: blanca en modo claro y oscuro, logo centrado y de tamaño equilibrado */
+  .sec-head{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    height:84px;margin:0 -14px 12px;padding:0 20px;
+    background:#fff;border-bottom:1px solid var(--line);
+  }
+  .sec-head img{display:block;width:auto;height:var(--lh);max-width:82%}
+  .sec-head h2{margin:0;font:600 16px/1.2 'Poppins',sans-serif;color:#1B2433;letter-spacing:-.005em}
+  .sec-head .sep{width:1px;height:28px;background:#E3E8F0;flex:none}
   @media (prefers-color-scheme: dark){
-    .sec-head .plate{background:#fff;border-radius:8px;padding:3px 6px}
+    .sec{border-color:#1E2A3B}
+    .sec-head{background:#F6F8FB;border-bottom-color:transparent}
   }
 
   .tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
@@ -171,10 +177,12 @@
     .lock-btn span{display:none}
     .lock-btn{width:36px;padding:0;justify-content:center}
     .grid{gap:12px}
-    .sec{flex:1 1 100%;padding:14px 10px 10px}
+    .sec{flex:1 1 100%;padding:0 10px 10px}
     .sec[data-pocos]{flex:0 1 calc(50% - 6px)}
     .sec:not([data-pocos]) .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .sec-head{height:36px;margin-bottom:6px}
+    .sec-head{height:68px;margin:0 -10px 8px;padding:0 12px}
+    .sec-head img{height:calc(var(--lh) * .8)}
+    .sec-head h2{font-size:15px}
     .app{width:58px;height:58px;border-radius:17px}
     .lbl{font-size:12.5px}
   }
@@ -234,7 +242,7 @@
 const INSTITUCIONES = [
   {
     id:'hdlv', nombre:'Hospital de los Valles', siglas:'HDLV',
-    logo:'logos/hdlv.png', logoAlto:44, logoIncluyeNombre:true,
+    logo:'logos/hdlv.png', aspecto:1.69, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Historia clínica', detalle:'SISHOS', icono:'ficha', url:'https://ahmi.hospitaldelosvalles.med.ec/sishos/index.xhtml' },
       { nombre:'Laboratorio', detalle:'Resultados · Orion Labs', icono:'lab', protegido:'lab' },
@@ -245,6 +253,7 @@ const INSTITUCIONES = [
   },
   {
     id:'consultorio', nombre:'Consultorio Q·RA', siglas:'QRA', propio:true,
+    logo:'logos/qra.png', aspecto:2.06, titulo:'Consultorio',
     accesos:[
       { nombre:'Reliv', detalle:'Historia clínica y facturación', icono:'pulso', url:'https://reliv.app/', claves:'facturas agenda' },
       { nombre:'Lista de espera', detalle:'LEQ · Contabilidad', icono:'lista', protegido:'leq', claves:'leq quirurgica pendientes' },
@@ -253,7 +262,7 @@ const INSTITUCIONES = [
   },
   {
     id:'sime', nombre:'SIME', siglas:'SIME',
-    logo:'logos/sime.png', logoAlto:30, logoIncluyeNombre:true,
+    logo:'logos/sime.png', aspecto:3.26, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Fichas médicas', detalle:'Historia clínica', icono:'ficha', url:'https://fichasmedicas.sime.com.ec/' },
       { nombre:'Agenda', detalle:'Horarios y pacientes citados', icono:'calendario', url:'https://hclinica.simeusfq.com/', claves:'horarios citas' },
@@ -261,7 +270,7 @@ const INSTITUCIONES = [
   },
   {
     id:'metro', nombre:'Hospital Metropolitano', siglas:'HM',
-    logo:'logos/metropolitano.svg', logoAlto:28, logoIncluyeNombre:true,
+    logo:'logos/metropolitano.svg', aspecto:3.9, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Portal médico', detalle:'Ingreso de médicos', icono:'ingreso', url:'https://medicos.hospitalmetropolitano.org/ingreso' },
       { nombre:'Imágenes', detalle:'Visor de estudios', icono:'imagen', url:'https://imagen.hmetro.med.ec/zfp', claves:'rx tac resonancia' },
@@ -269,7 +278,7 @@ const INSTITUCIONES = [
   },
   {
     id:'skn', nombre:'Grupo SKN', siglas:'SKN',
-    logo:'logos/skn.png', logoAlto:30, logoIncluyeNombre:true,
+    logo:'logos/skn.png', aspecto:2.83, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Imágenes', detalle:'Portal médico de resultados', icono:'imagen', url:'https://medicos.skn.ec/portal/', claves:'rx tac resonancia eco' },
     ]
@@ -352,12 +361,16 @@ const lockBtn = document.getElementById('lockBtn');
 const hayProtegidos = INSTITUCIONES.some(i => i.accesos.some(a => a.protegido));
 const urlDe = a => a.url || (secretos && secretos[a.protegido]) || '';
 
+// Alto de cada logo para que todos ocupen la misma área (equilibrio óptico)
+const AREA_LOGO = 5600;
+const altoLogo = asp => Math.round(Math.max(30, Math.min(56, Math.sqrt(AREA_LOGO / asp))));
+
 function cabecera(inst){
-  if(inst.propio){
-    return `<picture><source srcset="logos/qra-blanco.png" media="(prefers-color-scheme: dark)"><img class="qra" src="logos/qra.png" alt="Q·RA"></picture><h2>Consultorio</h2>`;
+  const img = `<span class="plate"><img src="${esc(inst.logo)}" alt="" style="--lh:${altoLogo(inst.aspecto)}px"></span>`;
+  if(inst.titulo){
+    return `${img}<span class="sep" aria-hidden="true"></span><h2>${esc(inst.titulo)}</h2>`;
   }
-  const titulo = `<h2 class="${inst.logoIncluyeNombre ? 'sr-only' : ''}">${esc(inst.nombre)}</h2>`;
-  return `<span class="plate"><img src="${esc(inst.logo)}" alt="" style="height:${inst.logoAlto}px"></span>${titulo}`;
+  return `${img}<h2 class="${inst.logoIncluyeNombre ? 'sr-only' : ''}">${esc(inst.nombre)}</h2>`;
 }
 
 const ACCESOS = [];
