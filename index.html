@@ -2,660 +2,461 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>QRA Cirugía Vascular</title>
+<meta name="description" content="Accesos directos a portales hospitalarios, laboratorio e imagenología.">
+<meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E131B" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="QRA Vascular">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#194E90">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22QRA%20Cirug%C3%ADa%20Vascular%22%2C%22short_name%22%3A%22QRA%20Vascular%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%23194E90%22%2C%22background_color%22%3A%22%23F6F7FA%22%7D">
-<title>QRA Cirugía Vascular · Consola de Accesos</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNCIgZmlsbD0iI2ZmZmZmZiIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIxMSIgZmlsbD0iI0M5MkI2NiIvPgo8Y2lyY2xlIGN4PSI3OCIgY3k9IjYwIiByPSI3IiBmaWxsPSIjNkI1QThFIi8+CjxjaXJjbGUgY3g9IjcyLjciIGN5PSI3Mi43IiByPSI3IiBmaWxsPSIjNkI1QThFIi8+CjxjaXJjbGUgY3g9IjYwIiBjeT0iNzgiIHI9IjciIGZpbGw9IiM2QjVBOEUiLz4KPGNpcmNsZSBjeD0iNDcuMyIgY3k9IjcyLjciIHI9IjciIGZpbGw9IiM2QjVBOEUiLz4KPGNpcmNsZSBjeD0iNDIiIGN5PSI2MCIgcj0iNyIgZmlsbD0iIzZCNUE4RSIvPgo8Y2lyY2xlIGN4PSI0Ny4zIiBjeT0iNDcuMyIgcj0iNyIgZmlsbD0iIzZCNUE4RSIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjQyIiByPSI3IiBmaWxsPSIjNkI1QThFIi8+CjxjaXJjbGUgY3g9IjcyLjciIGN5PSI0Ny4zIiByPSI3IiBmaWxsPSIjNkI1QThFIi8+CjxjaXJjbGUgY3g9Ijk0IiBjeT0iNjAiIHI9IjUiIGZpbGw9IiMwMDdGQTgiLz4KPGNpcmNsZSBjeD0iODQuMSIgY3k9Ijg0LjEiIHI9IjUiIGZpbGw9IiMwMDdGQTgiLz4KPGNpcmNsZSBjeD0iNjAiIGN5PSI5NCIgcj0iNSIgZmlsbD0iIzAwN0ZBOCIvPgo8Y2lyY2xlIGN4PSIzNS45IiBjeT0iODQuMSIgcj0iNSIgZmlsbD0iIzAwN0ZBOCIvPgo8Y2lyY2xlIGN4PSIyNiIgY3k9IjYwIiByPSI1IiBmaWxsPSIjMDA3RkE4Ii8+CjxjaXJjbGUgY3g9IjM1LjkiIGN5PSIzNS45IiByPSI1IiBmaWxsPSIjMDA3RkE4Ii8+CjxjaXJjbGUgY3g9IjYwIiBjeT0iMjYiIHI9IjUiIGZpbGw9IiMwMDdGQTgiLz4KPGNpcmNsZSBjeD0iODQuMSIgY3k9IjM1LjkiIHI9IjUiIGZpbGw9IiMwMDdGQTgiLz4KPC9zdmc+">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="QRA Vascular">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#194E90;
-    --navy-dark:#0F3565;
     --teal:#007FA8;
-    --teal-light:#4FB3CC;
-    --violet:#6B5A8E;
     --magenta:#C92B66;
-    --magenta-dark:#A11E51;
-    --bg:#F6F7FA;
+    --bg:#F4F6F9;
     --surface:#FFFFFF;
-    --border:#E3E7EE;
-    --border-strong:#CBD2DE;
-    --text-primary:#232A36;
-    --text-muted:#69707E;
-    --text-faint:#9BA3B0;
-    --radius:10px;
+    --ink:#1E2633;
+    --muted:#667085;
+    --faint:#98A2B3;
+    --line:#E4E8EF;
+    --tint:#EEF3FA;
+    --ico:#194E90;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.03);
+    --radius:14px;
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E131B;
+      --surface:#151C27;
+      --ink:#E7ECF3;
+      --muted:#97A3B6;
+      --faint:#66748A;
+      --line:#243042;
+      --tint:#1C2738;
+      --ico:#8FB4E6;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
   body{
+    margin:0;
     background:var(--bg);
-    color:var(--text-primary);
-    font-family:'Inter', sans-serif;
-    min-height:100vh;
-    padding:0 0 60px;
+    color:var(--ink);
+    font:15px/1.4 'Inter',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
   }
-  ::selection{background:var(--magenta); color:#fff;}
-  :focus-visible{outline:2px solid var(--magenta); outline-offset:2px; border-radius:4px;}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* ---------- Header ---------- */
-  header{
-    max-width:1080px;
-    margin:0 auto;
-    padding:44px 24px 26px;
-    border-bottom:1px solid var(--border);
-  }
-  .brand-row{
-    display:flex;
-    align-items:center;
-    gap:18px;
-  }
-  .starburst{
-    flex:none;
-    width:64px;
-    height:64px;
-    animation:spin 90s linear infinite;
+  /* Encabezado */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(28px + env(safe-area-inset-top)) 0 18px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .burst{width:46px;height:46px;flex:none;animation:spin 120s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wordmark{font:800 26px/1 'Poppins',sans-serif;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+  .wordmark i{font-style:normal;color:var(--teal);font-size:.42em}
+  .tag{font:600 10.5px/1 'Poppins',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  @media (prefers-color-scheme: dark){ .wordmark{color:#E7ECF3} }
+
+  .lock-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+  .lock-btn svg{width:15px;height:15px;stroke:currentColor}
+  .lock-btn:hover{color:var(--ink);border-color:var(--faint)}
+  .lock-btn[data-abierto="1"]{color:var(--teal)}
+
+  /* Buscador */
+  .search-bar{position:sticky;top:0;z-index:5;padding:10px 0 14px;background:linear-gradient(var(--bg) 78%,transparent)}
+  .search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px 0 14px;height:46px;box-shadow:var(--shadow)}
+  .search:focus-within{border-color:var(--navy)}
+  .search svg{width:18px;height:18px;flex:none;stroke:var(--faint)}
+  .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;height:100%}
+  .search input::placeholder{color:var(--faint)}
+  .search input::-webkit-search-cancel-button{display:none}
+  .hint{font:500 11.5px/1 'Inter',sans-serif;color:var(--faint);white-space:nowrap}
+  .hint kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:3px 6px;margin-right:4px;color:var(--muted)}
+  @media (hover:none){ .hint{display:none} }
+
+  /* Bloques por institución */
+  .panels{columns:2 400px;column-gap:16px}
+  .panel{break-inside:avoid;margin:0 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel-head{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;min-height:62px}
+  .plate{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:4px 6px;margin-left:-6px}
+  .plate img{display:block;width:auto}
+  .panel-head h2{margin:0;font:600 15px/1.25 'Inter',sans-serif;color:var(--ink)}
+  .panel-head .burst-sm{width:34px;height:34px;flex:none}
+  .rows{list-style:none;margin:0;padding:0 6px 6px}
+  .row{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:0;background:none;border-radius:10px;position:relative;text-align:left;cursor:pointer;transition:background .12s}
+  .rows li + li .row::before{content:"";position:absolute;left:58px;right:10px;top:0;border-top:1px solid var(--line)}
+  .row:hover,.row.is-active{background:var(--tint)}
+  .row:hover::before,.row.is-active::before{border-color:transparent}
+  .rows li:has(.row:hover) + li .row::before,.rows li:has(.is-active) + li .row::before{border-color:transparent}
+  .ico{width:36px;height:36px;flex:none;border-radius:9px;background:var(--tint);display:grid;place-items:center}
+  .row:hover .ico,.row.is-active .ico{background:var(--surface)}
+  .ico svg{width:19px;height:19px;stroke:var(--ico)}
+  .txt{flex:1;min-width:0}
+  .lbl{display:block;font-weight:600;font-size:15px}
+  .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .go{width:16px;height:16px;flex:none;stroke:var(--faint);transition:transform .15s,stroke .15s}
+  .row:hover .go,.row.is-active .go{stroke:var(--magenta);transform:translate(2px,-2px)}
+  .row.is-active{box-shadow:inset 3px 0 0 var(--magenta)}
+  .row.locked .lbl,.row.locked .ico svg{opacity:.55}
+  .row.locked .go{transform:none}
+  .row.locked:hover .go,.row.locked.is-active .go{stroke:var(--ink);transform:none}
+
+  .empty{color:var(--muted);text-align:center;padding:40px 0;margin:0}
+  footer{color:var(--faint);font-size:12px;text-align:center;padding:12px 0 32px}
+
+  /* Diálogo de contraseña */
+  dialog{border:0;padding:0;border-radius:16px;background:var(--surface);color:var(--ink);width:min(360px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(16,24,40,.28)}
+  dialog::backdrop{background:rgba(14,19,27,.45);backdrop-filter:blur(2px)}
+  .dlg{padding:22px}
+  .dlg h3{margin:0 0 4px;font:600 17px/1.3 'Inter',sans-serif}
+  .dlg p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  .dlg input[type=password]{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+  .dlg input[type=password]:focus{outline:0;border-color:var(--navy)}
+  .dlg .err{color:var(--magenta);font-size:13px;min-height:18px;margin:8px 0 2px}
+  .dlg label.rec{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:4px 0 18px;cursor:pointer}
+  .dlg .acts{display:flex;justify-content:flex-end;gap:8px}
+  .btn{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500}
+  .btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.pri:hover{background:#123C70}
+  .btn[disabled]{opacity:.6;cursor:default}
+
+  @media (max-width:520px){
+    .wrap{padding:0 16px}
+    .top{padding-top:calc(20px + env(safe-area-inset-top))}
+    .panels{columns:1}
+    .hint{display:none}
+    .lock-btn span{display:none}
+    .lock-btn{width:36px;padding:0;justify-content:center}
   }
   @media (prefers-reduced-motion: reduce){
-    .starburst{animation:none;}
+    .burst{animation:none}
+    .row,.go{transition:none}
   }
-  @keyframes spin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
-
-  .wordmark{
-    font-family:'Poppins', sans-serif;
-    font-weight:800;
-    font-size:clamp(30px,5vw,42px);
-    color:var(--navy);
-    letter-spacing:-0.01em;
-    line-height:1;
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .wordmark .sep{
-    color:var(--teal);
-    font-size:0.5em;
-  }
-  .tagline{
-    font-family:'Poppins', sans-serif;
-    font-weight:600;
-    font-size:12px;
-    letter-spacing:0.22em;
-    text-transform:uppercase;
-    color:var(--navy);
-    margin:4px 0 0;
-  }
-  header p.sub{
-    color:var(--text-muted);
-    margin:14px 0 0;
-    font-size:14.5px;
-  }
-
-  /* ---------- Toolbar ---------- */
-  .toolbar{
-    max-width:1080px;
-    margin:0 auto;
-    padding:24px 24px 0;
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .search{
-    flex:1;
-    min-width:200px;
-    background:var(--surface);
-    border:1px solid var(--border-strong);
-    border-radius:8px;
-    padding:10px 14px;
-    color:var(--text-primary);
-    font-family:'Inter', sans-serif;
-    font-size:14px;
-  }
-  .search::placeholder{color:var(--text-faint);}
-  .btn-primary{
-    background:var(--magenta);
-    color:#fff;
-    border:none;
-    border-radius:8px;
-    padding:10px 18px;
-    font-weight:600;
-    font-size:14px;
-    font-family:'Inter', sans-serif;
-    cursor:pointer;
-    white-space:nowrap;
-  }
-  .btn-primary:hover{background:var(--magenta-dark);}
-
-  /* ---------- Sections / grid ---------- */
-  main{max-width:1080px; margin:0 auto; padding:0 24px;}
-  section.category{margin-top:38px;}
-  .cat-head{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    margin-bottom:14px;
-  }
-  .cat-head .dot{width:9px;height:9px;border-radius:50%;}
-  .cat-head h2{
-    font-family:'Poppins', sans-serif;
-    font-size:13px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    font-weight:600;
-    color:var(--navy);
-    margin:0;
-  }
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
-    gap:12px;
-  }
-  .card{
-    position:relative;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:16px 16px 14px;
-    cursor:pointer;
-    transition:box-shadow 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    min-height:84px;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    box-shadow:0 1px 2px rgba(16,24,40,0.04);
-  }
-  .card:hover{border-color:var(--border-strong); box-shadow:0 6px 16px rgba(16,24,40,0.09); transform:translateY(-1px);}
-  .card .name{
-    font-weight:600;
-    font-size:15px;
-    padding-right:44px;
-    word-break:break-word;
-    color:var(--text-primary);
-  }
-  .card-top{
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .card-logo{
-    flex:none;
-    width:30px;
-    height:30px;
-    padding:5px;
-    border-radius:7px;
-    background:#fff;
-    border:1px solid var(--border);
-    object-fit:contain;
-  }
-  .card .url{
-    font-family:'Inter', sans-serif;
-    font-size:12px;
-    color:var(--text-faint);
-    margin-top:6px;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-  }
-  .card-actions{
-    position:absolute;
-    top:10px; right:10px;
-    display:flex;
-    gap:4px;
-    opacity:0;
-    transition:opacity 0.12s ease;
-  }
-  .card:hover .card-actions{opacity:1;}
-  .icon-btn{
-    background:none;
-    border:none;
-    color:var(--text-muted);
-    cursor:pointer;
-    padding:4px;
-    border-radius:5px;
-    display:flex;
-  }
-  .icon-btn:hover{background:var(--bg); color:var(--navy);}
-
-  .card.add-card{
-    border-style:dashed;
-    border-color:var(--border-strong);
-    background:transparent;
-    align-items:center;
-    justify-content:center;
-    flex-direction:row;
-    gap:8px;
-    color:var(--text-muted);
-    font-size:14px;
-    min-height:84px;
-    box-shadow:none;
-  }
-  .card.add-card:hover{color:var(--navy); border-color:var(--navy);}
-
-  .empty-note{
-    color:var(--text-faint);
-    font-size:13px;
-    font-style:italic;
-    padding:6px 2px 2px;
-  }
-
-  /* ---------- Modal ---------- */
-  .modal-overlay{
-    display:none;
-    position:fixed; inset:0;
-    background:rgba(20,26,38,0.45);
-    align-items:center;
-    justify-content:center;
-    z-index:50;
-    padding:20px;
-  }
-  .modal-overlay.open{display:flex;}
-  .modal{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:12px;
-    width:100%;
-    max-width:380px;
-    padding:22px;
-    box-shadow:0 20px 50px rgba(16,24,40,0.25);
-  }
-  .modal h3{
-    margin:0 0 16px;
-    font-family:'Poppins', sans-serif;
-    font-size:14px;
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-    font-weight:600;
-    color:var(--navy);
-  }
-  .field{margin-bottom:14px;}
-  .field label{
-    display:block;
-    font-size:12.5px;
-    color:var(--text-muted);
-    margin-bottom:6px;
-  }
-  .field input, .field select{
-    width:100%;
-    background:var(--bg);
-    border:1px solid var(--border-strong);
-    border-radius:7px;
-    padding:10px 12px;
-    color:var(--text-primary);
-    font-family:'Inter', sans-serif;
-    font-size:14px;
-  }
-  .modal-actions{
-    display:flex;
-    justify-content:flex-end;
-    gap:10px;
-    margin-top:18px;
-  }
-  .btn-ghost{
-    background:none;
-    border:1px solid var(--border-strong);
-    color:var(--text-muted);
-    border-radius:7px;
-    padding:9px 14px;
-    font-size:13.5px;
-    cursor:pointer;
-    font-family:'Inter', sans-serif;
-  }
-  .btn-ghost:hover{color:var(--text-primary); border-color:var(--text-muted);}
-
-  footer{
-    max-width:1080px;
-    margin:44px auto 0;
-    padding:16px 24px 0;
-    border-top:1px solid var(--border);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  footer .status{color:var(--text-faint); font-size:12px; font-family:'Inter', sans-serif;}
-  footer .reset-link{
-    background:none; border:none; color:var(--text-faint);
-    font-size:12px; text-decoration:underline; cursor:pointer;
-    font-family:'Inter', sans-serif;
-  }
-  footer .reset-link:hover{color:var(--magenta);}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="brand-row">
-    <svg class="starburst" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="60" cy="60" r="9" fill="#C92B66"/>
-      <circle cx="76" cy="60" r="6" fill="#6B5A8E"/>
-      <circle cx="71.3" cy="71.3" r="6" fill="#6B5A8E"/>
-      <circle cx="60" cy="76" r="6" fill="#6B5A8E"/>
-      <circle cx="48.7" cy="71.3" r="6" fill="#6B5A8E"/>
-      <circle cx="44" cy="60" r="6" fill="#6B5A8E"/>
-      <circle cx="48.7" cy="48.7" r="6" fill="#6B5A8E"/>
-      <circle cx="60" cy="44" r="6" fill="#6B5A8E"/>
-      <circle cx="71.3" cy="48.7" r="6" fill="#6B5A8E"/>
-      <circle cx="88" cy="60" r="4.5" fill="#007FA8"/>
-      <circle cx="79.8" cy="79.8" r="4.5" fill="#007FA8"/>
-      <circle cx="60" cy="88" r="4.5" fill="#007FA8"/>
-      <circle cx="40.2" cy="79.8" r="4.5" fill="#007FA8"/>
-      <circle cx="32" cy="60" r="4.5" fill="#007FA8"/>
-      <circle cx="40.2" cy="40.2" r="4.5" fill="#007FA8"/>
-      <circle cx="60" cy="32" r="4.5" fill="#007FA8"/>
-      <circle cx="79.8" cy="40.2" r="4.5" fill="#007FA8"/>
-      <circle cx="100" cy="60" r="3.2" fill="#4FB3CC"/>
-      <circle cx="88.3" cy="88.3" r="3.2" fill="#4FB3CC"/>
-      <circle cx="60" cy="100" r="3.2" fill="#4FB3CC"/>
-      <circle cx="31.7" cy="88.3" r="3.2" fill="#4FB3CC"/>
-      <circle cx="20" cy="60" r="3.2" fill="#4FB3CC"/>
-      <circle cx="31.7" cy="31.7" r="3.2" fill="#4FB3CC"/>
-      <circle cx="60" cy="20" r="3.2" fill="#4FB3CC"/>
-      <circle cx="88.3" cy="31.7" r="3.2" fill="#4FB3CC"/>
-    </svg>
-    <div>
-      <div class="wordmark">Q<span class="sep">●</span>RA</div>
-      <p class="tagline">Cirugía Vascular</p>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="burst" viewBox="0 0 120 120" aria-hidden="true"><use href="#burst"/></svg>
+      <div>
+        <div class="wordmark">Q<i>●</i>RA</div>
+        <div class="tag">Cirugía Vascular</div>
+      </div>
     </div>
-  </div>
-  <p class="sub">Accesos directos a portales hospitalarios, laboratorio e imagenología.</p>
-</header>
+    <button class="lock-btn" id="lockBtn" type="button"></button>
+  </header>
 
-<div class="toolbar">
-  <input type="text" class="search" id="searchInput" placeholder="Buscar acceso por nombre…">
+  <div class="search-bar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span class="sr-only">Buscar acceso</span>
+      <input id="q" type="search" placeholder="Buscar acceso…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <span class="hint" id="hint"><kbd>/</kbd>buscar</span>
+    </label>
+  </div>
+
+  <main class="panels" id="panels" aria-live="polite"></main>
+  <p class="empty" id="empty" hidden></p>
+  <footer>Q·RA Cirugía Vascular</footer>
 </div>
 
-<main id="mainContent">
-  <section class="category" data-cat="hospitales">
-    <div class="cat-head"><span class="dot" style="background:var(--navy);"></span><h2>Hospitales</h2></div>
-    <div class="grid" id="grid-hospitales"></div>
-  </section>
-
-  <section class="category" data-cat="lab">
-    <div class="cat-head"><span class="dot" style="background:var(--teal);"></span><h2>Laboratorio &amp; Imagenología</h2></div>
-    <div class="grid" id="grid-lab"></div>
-  </section>
-
-  <section class="category" data-cat="otros">
-    <div class="cat-head"><span class="dot" style="background:var(--magenta);"></span><h2>Otros accesos</h2></div>
-    <div class="grid" id="grid-otros"></div>
-  </section>
-</main>
-
-<footer>
-  <span class="status" id="statusText">Cargando…</span>
-  <button class="reset-link" id="btnReset">Restablecer todo</button>
-</footer>
-
-<!-- Modal -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <h3 id="modalTitle">Nuevo acceso</h3>
-    <div class="field">
-      <label for="fName">Nombre</label>
-      <input type="text" id="fName" placeholder="Ej. Hospital de los Valles — Reliv">
+<dialog id="dlg">
+  <form class="dlg" id="dlgForm" method="dialog">
+    <h3>Accesos protegidos</h3>
+    <p>Introduce la contraseña para ver los accesos con datos sensibles.</p>
+    <input type="text" name="username" value="QRA Vascular" autocomplete="username" hidden>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+    <div class="err" id="err" role="alert"></div>
+    <label class="rec"><input type="checkbox" id="rec" checked> Recordar en este dispositivo</label>
+    <div class="acts">
+      <button class="btn" type="button" id="cancel">Cancelar</button>
+      <button class="btn pri" type="submit" id="ok">Desbloquear</button>
     </div>
-    <div class="field">
-      <label for="fUrl">Dirección web (URL)</label>
-      <input type="text" id="fUrl" placeholder="https://...">
-    </div>
-    <div class="field">
-      <label for="fCat">Categoría</label>
-      <select id="fCat">
-        <option value="hospitales">Hospitales</option>
-        <option value="lab">Laboratorio &amp; Imagenología</option>
-        <option value="otros">Otros accesos</option>
-      </select>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-ghost" id="btnCancel">Cancelar</button>
-      <button class="btn-primary" id="btnGuardar">Guardar</button>
-    </div>
-  </div>
-</div>
+  </form>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="burst" viewBox="0 0 120 120">
+    <g fill="#6B5A8E"><circle cx="79" cy="60" r="6.6"/><circle cx="73.4" cy="73.4" r="6.6"/><circle cx="60" cy="79" r="6.6"/><circle cx="46.6" cy="73.4" r="6.6"/><circle cx="41" cy="60" r="6.6"/><circle cx="46.6" cy="46.6" r="6.6"/><circle cx="60" cy="41" r="6.6"/><circle cx="73.4" cy="46.6" r="6.6"/></g>
+    <g fill="#007FA8"><circle cx="93" cy="60" r="5"/><circle cx="83.3" cy="83.3" r="5"/><circle cx="60" cy="93" r="5"/><circle cx="36.7" cy="83.3" r="5"/><circle cx="27" cy="60" r="5"/><circle cx="36.7" cy="36.7" r="5"/><circle cx="60" cy="27" r="5"/><circle cx="83.3" cy="36.7" r="5"/></g>
+    <g fill="#4FB3CC"><circle cx="106" cy="60" r="3.6"/><circle cx="92.5" cy="92.5" r="3.6"/><circle cx="60" cy="106" r="3.6"/><circle cx="27.5" cy="92.5" r="3.6"/><circle cx="14" cy="60" r="3.6"/><circle cx="27.5" cy="27.5" r="3.6"/><circle cx="60" cy="14" r="3.6"/><circle cx="92.5" cy="27.5" r="3.6"/></g>
+    <circle cx="60" cy="60" r="10" fill="#C92B66"/>
+  </symbol>
+</svg>
 
 <script>
-  const STORAGE_KEY = 'hospital-links';
-  let links = [];
-  let editingId = null;
+/* ===== Accesos =====
+   Libres: llevan "url".
+   Protegidos: llevan "protegido" y su enlace vive solo dentro de BOVEDA (cifrado AES-GCM;
+   se descifra en el navegador con la contraseña). Se regenera con tools/boveda.py. */
+const INSTITUCIONES = [
+  {
+    id:'hdlv', nombre:'Hospital de los Valles', siglas:'HDLV',
+    logo:'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png', logoAlto:38, logoIncluyeNombre:false,
+    accesos:[
+      { nombre:'Historia clínica', detalle:'SISHOS', icono:'ficha', url:'https://ahmi.hospitaldelosvalles.med.ec/sishos/index.xhtml' },
+      { nombre:'Laboratorio', detalle:'Resultados · Orion Labs', icono:'lab', protegido:'lab' },
+      { nombre:'Guardias', detalle:'Cuadro de turnos', icono:'calendario', protegido:'guardias', claves:'turnos cuadro' },
+      { nombre:'Honorarios', detalle:'Liquidación de honorarios médicos', icono:'recibo', protegido:'honorarios' },
+      { nombre:'Bitácora de pacientes', detalle:'Registro compartido', icono:'lista', protegido:'bitacora', claves:'pacientes ingresos' },
+    ]
+  },
+  {
+    id:'consultorio', nombre:'Consultorio Q·RA', siglas:'QRA', propio:true,
+    accesos:[
+      { nombre:'Reliv', detalle:'Historia clínica y facturación', icono:'pulso', url:'https://reliv.app/', claves:'facturas agenda' },
+      { nombre:'Lista de espera', detalle:'LEQ · Contabilidad', icono:'lista', protegido:'leq', claves:'leq quirurgica pendientes' },
+      { nombre:'Calculadora de honorarios', detalle:'Tarifario MSP · CPT', icono:'calculadora', url:'https://josechiriboga89.github.io/honorarios-vascular/', claves:'cpt tarifario planilla preautorizacion' },
+    ]
+  },
+  {
+    id:'sime', nombre:'SIME', siglas:'SIME',
+    logo:'https://sime.com.ec/hubfs/Marca_SIME_2025_400px.png', logoAlto:30, logoIncluyeNombre:true,
+    accesos:[
+      { nombre:'Fichas médicas', detalle:'Historia clínica', icono:'ficha', url:'https://fichasmedicas.sime.com.ec/' },
+      { nombre:'Agenda', detalle:'Horarios y pacientes citados', icono:'calendario', url:'https://hclinica.simeusfq.com/', claves:'horarios citas' },
+    ]
+  },
+  {
+    id:'metro', nombre:'Hospital Metropolitano', siglas:'HM',
+    logo:'https://www.hospitalmetropolitano.org/img/public/logo-big.svg', logoAlto:28, logoIncluyeNombre:true,
+    accesos:[
+      { nombre:'Portal médico', detalle:'Ingreso de médicos', icono:'ingreso', url:'https://medicos.hospitalmetropolitano.org/ingreso' },
+      { nombre:'Imágenes', detalle:'Visor de estudios', icono:'imagen', url:'https://imagen.hmetro.med.ec/zfp', claves:'rx tac resonancia' },
+    ]
+  },
+  {
+    id:'skn', nombre:'Grupo SKN', siglas:'SKN',
+    logo:'https://www.skn.ec/wp-content/uploads/2021/12/skn-logo.png', logoAlto:30, logoIncluyeNombre:true,
+    accesos:[
+      { nombre:'Imágenes', detalle:'Portal médico de resultados', icono:'imagen', url:'https://medicos.skn.ec/portal/', claves:'rx tac resonancia eco' },
+    ]
+  },
+];
 
-  const grids = {
-    hospitales: document.getElementById('grid-hospitales'),
-    lab: document.getElementById('grid-lab'),
-    otros: document.getElementById('grid-otros'),
-  };
-  const catNames = { hospitales:'Hospitales', lab:'Laboratorio & Imagenología', otros:'Otros accesos' };
+const BOVEDA = /*BOVEDA*/null/*FIN*/;
 
-  const LOGO_BY_URL = {
-    'https://josechiriboga89.github.io/honorarios-vascular/': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNCIgZmlsbD0iI2ZmZmZmZiIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIxMSIgZmlsbD0iI0M5MkI2NiIvPgo8Y2lyY2xlIGN4PSI3OCIgY3k9IjYwIiByPSI3IiBmaWxsPSIjNkI1QThFIi8+CjxjaXJjbGUgY3g9IjcyLjciIGN5PSI3Mi43IiByPSI3IiBmaWxsPSIjNkI1QThFIi8+CjxjaXJjbGUgY3g9IjYwIiBjeT0iNzgiIHI9IjciIGZpbGw9IiM2QjVBOEUiLz4KPGNpcmNsZSBjeD0iNDcuMyIgY3k9IjcyLjciIHI9IjciIGZpbGw9IiM2QjVBOEUiLz4KPGNpcmNsZSBjeD0iNDIiIGN5PSI2MCIgcj0iNyIgZmlsbD0iIzZCNUE4RSIvPgo8Y2lyY2xlIGN4PSI0Ny4zIiBjeT0iNDcuMyIgcj0iNyIgZmlsbD0iIzZCNUE4RSIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjQyIiByPSI3IiBmaWxsPSIjNkI1QThFIi8+CjxjaXJjbGUgY3g9IjcyLjciIGN5PSI0Ny4zIiByPSI3IiBmaWxsPSIjNkI1QThFIi8+CjxjaXJjbGUgY3g9Ijk0IiBjeT0iNjAiIHI9IjUiIGZpbGw9IiMwMDdGQTgiLz4KPGNpcmNsZSBjeD0iODQuMSIgY3k9Ijg0LjEiIHI9IjUiIGZpbGw9IiMwMDdGQTgiLz4KPGNpcmNsZSBjeD0iNjAiIGN5PSI5NCIgcj0iNSIgZmlsbD0iIzAwN0ZBOCIvPgo8Y2lyY2xlIGN4PSIzNS45IiBjeT0iODQuMSIgcj0iNSIgZmlsbD0iIzAwN0ZBOCIvPgo8Y2lyY2xlIGN4PSIyNiIgY3k9IjYwIiByPSI1IiBmaWxsPSIjMDA3RkE4Ii8+CjxjaXJjbGUgY3g9IjM1LjkiIGN5PSIzNS45IiByPSI1IiBmaWxsPSIjMDA3RkE4Ii8+CjxjaXJjbGUgY3g9IjYwIiBjeT0iMjYiIHI9IjUiIGZpbGw9IiMwMDdGQTgiLz4KPGNpcmNsZSBjeD0iODQuMSIgY3k9IjM1LjkiIHI9IjUiIGZpbGw9IiMwMDdGQTgiLz4KPC9zdmc+',
-    'https://ahmi.hospitaldelosvalles.med.ec/': 'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png',
-    'https://ahmi.hospitaldelosvalles.med.ec/honorarioMedico//login.hdlv': 'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png',
-    'https://medicos.hospitalmetropolitano.org/ingreso': 'https://www.hospitalmetropolitano.org/img/public/logo-big.svg',
-    'https://imagen.hmetro.med.ec/zfp': 'https://www.hospitalmetropolitano.org/img/public/logo-big.svg',
-    'https://medicos.skn.ec/portal/': 'https://www.skn.ec/wp-content/uploads/2021/12/skn-logo.png',
-    'https://fichasmedicas.sime.com.ec/': 'https://sime.com.ec/hubfs/Marca_SIME_2025_400px.png',
-    'https://hclinica.simeusfq.com/': 'https://sime.com.ec/hubfs/Marca_SIME_2025_400px.png',
-    'https://hodevalles.orion-labs.com/portal?medicoId=984': 'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png',
-    'https://docs.google.com/spreadsheets/u/0/d/1SMtlLzLz-dzIBODGo9I3Aw2Y1vyQcmW_4dw-BpzNbds/htmlview#': 'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png',
-  };
-  const LOGO_BY_HOST_PATTERN = [
-    [/hospitaldelosvalles/i, 'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png'],
-    [/hospitalmetropolitano|hmetro/i, 'https://www.hospitalmetropolitano.org/img/public/logo-big.svg'],
-    [/skn\.ec/i, 'https://www.skn.ec/wp-content/uploads/2021/12/skn-logo.png'],
-    [/sime\.com\.ec|simeusfq/i, 'https://sime.com.ec/hubfs/Marca_SIME_2025_400px.png'],
-  ];
-  function getLogoSrc(url, hostname){
-    if(LOGO_BY_URL[url]) return LOGO_BY_URL[url];
-    for(const [pattern, src] of LOGO_BY_HOST_PATTERN){
-      if(pattern.test(hostname)) return src;
-    }
-    return hostname ? `https://www.google.com/s2/favicons?domain=${hostname}&sz=64` : '';
+const ICONOS = {
+  ficha:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>',
+  imagen:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/>',
+  calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  recibo:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  lista:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  calculadora:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+  pulso:'<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',
+  ingreso:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4"/>',
+  candado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  abierto:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.9"/>',
+};
+const svg = (d, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const flecha = svg('<path d="M7 17L17 7M9 7h8v8"/>','go');
+const candado = svg(ICONOS.candado,'go');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+/* ===== Bóveda (enlaces protegidos) ===== */
+const MEM = 'qra-consola-llave';
+let secretos = null;
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const b64e = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+
+async function abrirBoveda(key){
+  const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64d(BOVEDA.iv) }, key, b64d(BOVEDA.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function llaveDesde(pw){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name:'PBKDF2', salt:b64d(BOVEDA.salt), iterations:BOVEDA.iter, hash:'SHA-256' },
+    base, { name:'AES-GCM', length:256 }, true, ['decrypt']);
+}
+async function recordada(){
+  try{
+    const raw = localStorage.getItem(MEM);
+    if(!raw || !BOVEDA) return;
+    const key = await crypto.subtle.importKey('raw', b64d(raw), 'AES-GCM', false, ['decrypt']);
+    secretos = await abrirBoveda(key);
+  }catch(e){ try{ localStorage.removeItem(MEM); }catch(_){} secretos = null; }
+}
+function bloquear(){
+  secretos = null;
+  try{ localStorage.removeItem(MEM); }catch(_){}
+  render(); filtrar();
+}
+
+/* ===== Pintar ===== */
+const panelsEl = document.getElementById('panels');
+const emptyEl = document.getElementById('empty');
+const q = document.getElementById('q');
+const lockBtn = document.getElementById('lockBtn');
+const hayProtegidos = INSTITUCIONES.some(i => i.accesos.some(a => a.protegido));
+
+function urlDe(a){ return a.url || (secretos && secretos[a.protegido]) || ''; }
+
+function cabecera(inst){
+  if(inst.propio){
+    return `<svg class="burst-sm" viewBox="0 0 120 120" aria-hidden="true"><use href="#burst"/></svg><h2>${esc(inst.nombre)}</h2>`;
   }
+  const titulo = `<h2 class="${inst.logoIncluyeNombre ? 'sr-only' : ''}">${esc(inst.nombre)}</h2>`;
+  return `<span class="plate"><img src="${esc(inst.logo)}" alt="" style="height:${inst.logoAlto}px" referrerpolicy="no-referrer"></span>${titulo}`;
+}
 
-  async function loadLinks(){
-    try{
-      const res = await window.storage.get(STORAGE_KEY, false);
-      return res && res.value ? JSON.parse(res.value) : [];
-    }catch(e){
-      return [];
-    }
-  }
+const ACCESOS = [];
+function render(){
+  ACCESOS.length = 0;
+  panelsEl.innerHTML = INSTITUCIONES.map(inst => {
+    const filas = inst.accesos.map(a => {
+      if(!a.url && !(a.protegido && BOVEDA)) return '';
+      const i = ACCESOS.push(a) - 1;
+      const bloqueado = !urlDe(a);
+      const buscable = norm([inst.nombre, inst.siglas, a.nombre, a.detalle, a.claves||''].join(' '));
+      return `<li><button type="button" class="row${bloqueado ? ' locked' : ''}" data-i="${i}" data-k="${esc(buscable)}"${bloqueado ? ' aria-label="' + esc(a.nombre) + ' (protegido)"' : ''}>
+        <span class="ico">${svg(ICONOS[a.icono]||ICONOS.ficha)}</span>
+        <span class="txt"><span class="lbl">${esc(a.nombre)}</span><span class="sub">${esc(a.detalle)}</span></span>${bloqueado ? candado : flecha}</button></li>`;
+    }).join('');
+    if(!filas) return '';
+    return `<section class="panel" data-id="${inst.id}"><header class="panel-head">${cabecera(inst)}</header><ul class="rows">${filas}</ul></section>`;
+  }).join('');
 
-  async function saveLinks(){
-    try{
-      const result = await window.storage.set(STORAGE_KEY, JSON.stringify(links), false);
-      document.getElementById('statusText').textContent = result ? `${links.length} acceso(s) guardado(s)` : 'No se pudo guardar';
-    }catch(e){
-      document.getElementById('statusText').textContent = 'Error al guardar';
-      console.error(e);
-    }
-  }
-
-  function normalizeUrl(url){
-    url = url.trim();
-    if(!/^https?:\/\//i.test(url)){
-      url = 'https://' + url;
-    }
-    return url;
-  }
-
-  function render(filterText=''){
-    Object.keys(grids).forEach(cat => grids[cat].innerHTML = '');
-    const q = filterText.trim().toLowerCase();
-
-    Object.keys(grids).forEach(cat => {
-      const items = links.filter(l => l.category === cat && l.name.toLowerCase().includes(q));
-
-      if(items.length === 0 && q === ''){
-        const note = document.createElement('div');
-        note.className = 'empty-note';
-        note.textContent = `Sin accesos en ${catNames[cat].toLowerCase()} todavía.`;
-        grids[cat].appendChild(note);
-      }
-
-      items.forEach(link => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        let hostname = '';
-        try{ hostname = new URL(link.url).hostname; }catch(e){ hostname = ''; }
-        const logoSrc = getLogoSrc(link.url, hostname);
-        const fallbackSrc = hostname ? `https://www.google.com/s2/favicons?domain=${hostname}&sz=64` : '';
-        card.innerHTML = `
-          <div class="card-actions">
-            <button class="icon-btn" data-action="edit" data-id="${link.id}" title="Editar" aria-label="Editar acceso">✎</button>
-            <button class="icon-btn" data-action="delete" data-id="${link.id}" title="Eliminar" aria-label="Eliminar acceso">✕</button>
-          </div>
-          <div class="card-top">
-            ${logoSrc ? `<img class="card-logo" src="${logoSrc}" data-fallback="${fallbackSrc}" alt="" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.style.display='none';}">` : ''}
-            <div class="name">${escapeHtml(link.name)}</div>
-          </div>
-          <div class="url">${escapeHtml(link.url.replace(/^https?:\/\//,''))}</div>
-        `;
-        card.addEventListener('click', (e) => {
-          if(e.target.closest('.icon-btn')) return;
-          window.open(link.url, '_blank', 'noopener,noreferrer');
-        });
-        grids[cat].appendChild(card);
-      });
-    });
-
-    document.querySelectorAll('[data-action="edit"]').forEach(btn=>{
-      btn.addEventListener('click', () => openModal('edit', null, btn.dataset.id));
-    });
-    document.querySelectorAll('[data-action="delete"]').forEach(btn=>{
-      btn.addEventListener('click', () => handleDelete(btn.dataset.id));
-    });
-  }
-
-  function escapeHtml(str){
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
-  function openModal(mode, presetCat, id){
-    editingId = mode === 'edit' ? id : null;
-    document.getElementById('modalTitle').textContent = mode === 'edit' ? 'Editar acceso' : 'Nuevo acceso';
-    if(mode === 'edit'){
-      const link = links.find(l => l.id === id);
-      document.getElementById('fName').value = link.name;
-      document.getElementById('fUrl').value = link.url;
-      document.getElementById('fCat').value = link.category;
-    } else {
-      document.getElementById('fName').value = '';
-      document.getElementById('fUrl').value = '';
-      document.getElementById('fCat').value = presetCat || 'hospitales';
-    }
-    document.getElementById('modalOverlay').classList.add('open');
-    document.getElementById('fName').focus();
-  }
-
-  function closeModal(){
-    document.getElementById('modalOverlay').classList.remove('open');
-    editingId = null;
-  }
-
-  async function handleSave(){
-    const name = document.getElementById('fName').value.trim();
-    let url = document.getElementById('fUrl').value.trim();
-    const category = document.getElementById('fCat').value;
-
-    if(!name || !url){
-      alert('Completa el nombre y la dirección web.');
-      return;
-    }
-    url = normalizeUrl(url);
-
-    if(editingId){
-      const link = links.find(l => l.id === editingId);
-      link.name = name; link.url = url; link.category = category;
-    } else {
-      links.push({ id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), name, url, category });
-    }
-    await saveLinks();
-    render(document.getElementById('searchInput').value);
-    closeModal();
-  }
-
-  async function handleDelete(id){
-    const link = links.find(l => l.id === id);
-    if(!link) return;
-    if(!confirm(`¿Eliminar "${link.name}"?`)) return;
-    links = links.filter(l => l.id !== id);
-    await saveLinks();
-    render(document.getElementById('searchInput').value);
-  }
-
-  document.getElementById('btnCancel').addEventListener('click', closeModal);
-  document.getElementById('btnGuardar').addEventListener('click', handleSave);
-  document.getElementById('modalOverlay').addEventListener('click', (e) => {
-    if(e.target.id === 'modalOverlay') closeModal();
-  });
-  document.getElementById('searchInput').addEventListener('input', (e) => render(e.target.value));
-  document.getElementById('btnReset').addEventListener('click', async () => {
-    if(!confirm('Esto eliminará todos los accesos guardados. ¿Continuar?')) return;
-    try{
-      await window.storage.delete(STORAGE_KEY, false);
-    }catch(e){ /* key may not exist yet */ }
-    links = [];
-    render();
-    document.getElementById('statusText').textContent = 'Restablecido';
+  // Si un logo no carga, se muestra el nombre de la institución en texto
+  panelsEl.querySelectorAll('.plate img').forEach(img => {
+    const fallo = () => {
+      const h2 = img.closest('.panel-head').querySelector('h2');
+      h2.classList.remove('sr-only');
+      img.parentElement.remove();
+    };
+    if(img.complete && img.naturalWidth === 0) fallo();
+    else img.addEventListener('error', fallo, { once:true });
   });
 
-  const DEFAULT_LINKS = [
-    { name: 'SKN — Portal Imágenes', url: 'https://medicos.skn.ec/portal/', category: 'lab' },
-    { name: 'Hospital Metropolitano — Imagen', url: 'https://imagen.hmetro.med.ec/zfp', category: 'lab' },
-    { name: 'Laboratorio HDLV', url: 'https://hodevalles.orion-labs.com/portal?medicoId=984', category: 'lab' },
-    { name: 'Horarios SIME', url: 'https://hclinica.simeusfq.com/', category: 'otros' },
-    { name: 'Honorarios Hospital de los Valles', url: 'https://ahmi.hospitaldelosvalles.med.ec/honorarioMedico//login.hdlv', category: 'otros' },
-    { name: 'Calculadora de Honorarios (CPT)', url: 'https://josechiriboga89.github.io/honorarios-vascular/', category: 'otros' },
-    { name: 'Bitácora Pacientes HDLV', url: 'https://docs.google.com/spreadsheets/u/0/d/1SMtlLzLz-dzIBODGo9I3Aw2Y1vyQcmW_4dw-BpzNbds/htmlview#', category: 'otros' },
-    { name: 'SIME', url: 'https://fichasmedicas.sime.com.ec/', category: 'hospitales' },
-    { name: 'Hospital Metropolitano', url: 'https://medicos.hospitalmetropolitano.org/ingreso', category: 'hospitales' },
-    { name: 'Hospital de los Valles', url: 'https://ahmi.hospitaldelosvalles.med.ec/sishos/index.xhtml', category: 'hospitales' },
-  ];
+  lockBtn.hidden = !(hayProtegidos && BOVEDA);
+  lockBtn.dataset.abierto = secretos ? '1' : '0';
+  lockBtn.innerHTML = secretos
+    ? svg(ICONOS.abierto) + '<span>Bloquear</span>'
+    : svg(ICONOS.candado) + '<span>Desbloquear</span>';
+  lockBtn.setAttribute('aria-label', secretos ? 'Bloquear accesos protegidos' : 'Desbloquear accesos protegidos');
+}
 
-  const URL_MIGRATIONS = {
-    'https://ahmi.hospitaldelosvalles.med.ec/': 'https://ahmi.hospitaldelosvalles.med.ec/sishos/index.xhtml',
-  };
+function abrir(i){
+  const a = ACCESOS[i];
+  const u = urlDe(a);
+  if(u) window.open(u, '_blank', 'noopener,noreferrer');
+  else pedirClave(i);
+}
+panelsEl.addEventListener('click', e => {
+  const r = e.target.closest('.row');
+  if(r) abrir(+r.dataset.i);
+});
 
-  const REMOVED_URLS = [
-    'https://hodevalles.orion-labs.com/portal/login',
-    'https://share.hsforms.com/12plHkLhTRgSD_SoHc7GvwQe8ejf',
-  ];
+/* ===== Diálogo ===== */
+const dlg = document.getElementById('dlg');
+const pw = document.getElementById('pw');
+const err = document.getElementById('err');
+const ok = document.getElementById('ok');
+let pendiente = null;
 
-  (async function init(){
-    links = await loadLinks();
-    let changed = false;
-    const before = links.length;
-    links = links.filter(l => !REMOVED_URLS.includes(l.url));
-    if(links.length !== before) changed = true;
-    links.forEach(l => {
-      if(URL_MIGRATIONS[l.url]){
-        l.url = URL_MIGRATIONS[l.url];
-        changed = true;
-      }
+function pedirClave(i = null){
+  pendiente = i;
+  err.textContent = '';
+  pw.value = '';
+  dlg.showModal();
+  pw.focus();
+}
+document.getElementById('cancel').addEventListener('click', () => dlg.close());
+lockBtn.addEventListener('click', () => secretos ? bloquear() : pedirClave());
+document.getElementById('dlgForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if(!pw.value) return;
+  ok.disabled = true; ok.textContent = 'Comprobando…'; err.textContent = '';
+  try{
+    const key = await llaveDesde(pw.value);
+    secretos = await abrirBoveda(key);
+    if(document.getElementById('rec').checked){
+      try{ localStorage.setItem(MEM, b64e(await crypto.subtle.exportKey('raw', key))); }catch(_){}
+    }
+    dlg.close();
+    const objetivo = pendiente;
+    render(); filtrar();
+    if(objetivo !== null){
+      const r = panelsEl.querySelector(`.row[data-i="${objetivo}"]`);
+      if(r){ r.focus(); r.classList.add('is-active'); }
+    }
+  }catch(_){
+    err.textContent = 'Contraseña incorrecta.';
+    pw.select();
+  }finally{
+    ok.disabled = false; ok.textContent = 'Desbloquear';
+  }
+});
+
+/* ===== Búsqueda: filtra, Enter abre el primero, ↑/↓ para moverse, Esc limpia ===== */
+let activo = -1;
+const visibles = () => [...panelsEl.querySelectorAll('.row')].filter(r => !r.closest('li').hidden && !r.closest('.panel').hidden);
+
+function marcar(i){
+  const filas = visibles();
+  filas.forEach(r => r.classList.remove('is-active'));
+  activo = filas.length ? Math.max(0, Math.min(i, filas.length - 1)) : -1;
+  if(activo >= 0){
+    filas[activo].classList.add('is-active');
+    filas[activo].scrollIntoView({ block:'nearest' });
+  }
+}
+
+function filtrar(){
+  const t = norm(q.value.trim());
+  const terms = t.split(/\s+/).filter(Boolean);
+  panelsEl.querySelectorAll('.panel').forEach(p => {
+    let alguno = false;
+    p.querySelectorAll('.row').forEach(r => {
+      const ok = terms.every(w => r.dataset.k.includes(w));
+      r.closest('li').hidden = !ok;
+      if(ok) alguno = true;
     });
-    DEFAULT_LINKS.forEach(dl => {
-      if(!links.some(l => l.url === dl.url)){
-        links.push({ id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), ...dl });
-        changed = true;
-      }
-    });
-    if(changed) await saveLinks();
-    render();
-    document.getElementById('statusText').textContent = `${links.length} acceso(s) guardado(s)`;
-  })();
+    p.hidden = !alguno;
+  });
+  const hay = visibles().length > 0;
+  emptyEl.hidden = hay;
+  if(!hay) emptyEl.textContent = `Sin resultados para «${q.value.trim()}».`;
+  document.getElementById('hint').innerHTML = t ? '<kbd>Enter</kbd>abrir' : '<kbd>/</kbd>buscar';
+  if(t) marcar(0); else { panelsEl.querySelectorAll('.is-active').forEach(r => r.classList.remove('is-active')); activo = -1; }
+}
+
+q.addEventListener('input', filtrar);
+q.addEventListener('keydown', e => {
+  const filas = visibles();
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    const f = filas[activo >= 0 ? activo : 0];
+    if(f) abrir(+f.dataset.i);
+  } else if(e.key === 'ArrowDown'){ e.preventDefault(); marcar(activo + 1); }
+  else if(e.key === 'ArrowUp'){ e.preventDefault(); marcar(activo - 1); }
+  else if(e.key === 'Escape'){ q.value = ''; filtrar(); q.blur(); }
+});
+document.addEventListener('keydown', e => {
+  if(dlg.open || document.activeElement === q || e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.key === '/'){ e.preventDefault(); q.focus(); }
+  else if(e.key.length === 1 && /\S/.test(e.key)){ q.focus(); }
+});
+
+(async () => { await recordada(); render(); filtrar(); })();
 </script>
-
 </body>
 </html>
