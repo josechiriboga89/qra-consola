@@ -227,9 +227,9 @@ const INSTITUCIONES = [
     logo:'logos/iso-hdlv.png', escala:1.3,
     accesos:[
       { nombre:'Historia clínica', detalle:'SISHOS', icono:'ficha', url:'https://ahmi.hospitaldelosvalles.med.ec/sishos/index.xhtml' },
-      { nombre:'Laboratorio', detalle:'Resultados · Orion Labs', icono:'lab', protegido:'lab' },
+      { nombre:'Laboratorio', detalle:'Resultados · Orion Labs', icono:'lab', url:'https://hodevalles.orion-labs.com/portal?medicoId=984' },
       { nombre:'Guardias', detalle:'Cuadro de turnos', icono:'calendario', protegido:'guardias', claves:'turnos cuadro' },
-      { nombre:'Honorarios', detalle:'Liquidación de honorarios médicos', icono:'recibo', protegido:'honorarios' },
+      { nombre:'Honorarios', detalle:'Liquidación de honorarios médicos', icono:'recibo', url:'https://ahmi.hospitaldelosvalles.med.ec/honorarioMedico//login.hdlv' },
       { nombre:'Bitácora', detalle:'Bitácora de pacientes', icono:'lista', protegido:'bitacora', claves:'pacientes ingresos registro' },
     ]
   },
@@ -246,7 +246,7 @@ const INSTITUCIONES = [
     id:'sime', nombre:'SIME', siglas:'SIME',
     logo:'logos/iso-sime.png',
     accesos:[
-      { nombre:'Fichas médicas', detalle:'Historia clínica', icono:'ficha', url:'https://fichasmedicas.sime.com.ec/' },
+      { nombre:'Fichas médicas', detalle:'Historia clínica', icono:'ficha', protegido:'sime' },
       { nombre:'Agenda', detalle:'Horarios y pacientes citados', icono:'calendario', url:'https://hclinica.simeusfq.com/', claves:'horarios citas' },
       { nombre:'Cierre de agenda', detalle:'Avisos de cierre y reapertura a los coordinadores', icono:'cierre', url:'https://josechiriboga89.github.io/cierre-agenda-sime/', claves:'cerrar reabrir suspender coordinador whatsapp' },
     ]
@@ -268,7 +268,7 @@ const INSTITUCIONES = [
   },
 ];
 
-const BOVEDA = /*BOVEDA*/{"v": 1, "iter": 310000, "salt": "Wh+JwbiQATN1BqVjcT/atQ==", "iv": "Op69r31meCSAUdKz", "ct": "DftcqMu4SnX1N9YNTgFQUo2ACHK9m0LN9qm5o9DCS3Ir7kmprodXiisruMfk7xPf6mATjVienNQR9S9Feggkf5/kWtTm2hGh0m+9RC02+t/o3zGm45f8O9+dKjqGJ2REh4VJ22iOnetKqewy3XQFdwkIOJP2ctC0Nsi5Bh98ApkaXXlVQ6E9FRxVcatsSVDHggRFsS6D4SiwjuJ68GbPUpv6ePKtJLFV5JWfDmwqap4Z4kcFabURTQF4rz5y++42WzvGKxe2K+F9jT/RPNFapjH+ufwB2GPflNOHOe2urKNIAw4xESCP+q2sCV86nWjfv4F5mIwJmIv08z7F4HOaY5yPkttMB8X/HIeIzGjln5sIrK2VotKWfSkOFAfM5MrWC0QnCwbYrHzXtvM+m1x7yMkgbaABx5Tfy1LhG8McWKKh7I/Mib2SGgiSb5M7wzJFC3+6NTXOOYOBbu2I19N8msGH9gBIipPXeO+E0kx4PG73y91tMayp0+JRfrTvA7uEaNnpV/NsADi99lhryn+So9jAhOUUHneyt3iaAtXFDu8TrHQPyjK7AaBJ86i8kDWmMNVSMFoCPezy3rMQLEDPiJ+IcfLbn0G0OQPcuvgytxMTnfNfi6A+DphFDQ8I0YLJqgZVxg=="}/*FIN*/;
+const BOVEDA = /*BOVEDA*/{"v": 1, "iter": 310000, "salt": "ojra484t/gpwnJLDisw7Jg==", "iv": "rk14U3dCrBD+Lq+6", "ct": "30u+iRCjOsz/rEn+hCSbKxfUG95cTQRCd/b1EkEvhVsTqksV3yIBzmvrdL8DR6O0+c+2MdEahTAfDQml2MvHiu65re0jMr9TALHUmCrGgkEZ79oH/VLLTsZgwUKo/7To0khC2dRHskFvpoGP/d43uLEmb+zPUCO4XHfS3mr64ESRXoEClhpuhdEWqwaXAVW9CS1GpWMvxgBn8+su7rlORYQhDhtU3EZM/a7eKV0eepg1VSVmZnXSrLT07XwzmzeiMPBwoNknNJRypiaThKftZ+sAa+4JyRAZP9PrR2LBF/kkRJI+mujvqsaUaT2iJK2c57xJ2grth3RJ4jenXb0BiIGqf8BYy3PvMPCGSyAXrRxlW/KOFM1pttk/J1H/LSTVndUDyTb9Gow6X+BFGLjBPDm9UOfANFpDtRcmeIKUG1GiHyUmisIGQAY8BQmY4Eei3oU8kf2nB9UAf+PlETZxerJ1ZNfau1wN0jwnIsR77atIEYMnACjBnVNTJB98"}/*FIN*/;
 
 /* Color por función (el mismo en todas las instituciones) */
 const COLORES = {
