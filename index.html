@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="QRA Vascular">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,14 +69,13 @@
     padding:calc(26px + env(safe-area-inset-top)) 0 64px;
   }
   .hero-burst{position:absolute;right:-150px;top:50%;width:500px;height:500px;margin-top:-230px;pointer-events:none}
-  .hero-burst svg{width:100%;height:100%;opacity:.38;animation:spin 200s linear infinite}
+  .hero-burst img{display:block;width:100%;height:100%;opacity:.42;animation:spin 200s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .hero .wrap{position:relative}
   .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .wordmark{display:flex;align-items:baseline;gap:12px}
-  .wordmark b{font:800 26px/1 'Poppins',sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:5px}
-  .wordmark b i{font-style:normal;color:#5CC3DE;font-size:.42em}
-  .wordmark span{font:600 10.5px/1 'Poppins',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .wordmark{display:flex;align-items:center;gap:16px}
+  .wordmark img{display:block;height:62px;width:auto}
+  .wordmark span{font:600 10.5px/1 'Poppins',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.78);padding-left:16px;border-left:1px solid rgba(255,255,255,.28);line-height:1.6}
   .greet{margin:40px 0 0;font:600 32px/1.15 'Poppins',sans-serif;letter-spacing:-.015em}
   .date{margin:8px 0 0;color:rgba(255,255,255,.72);font-size:15px}
 
@@ -111,7 +110,7 @@
   .sec-head{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px;margin-bottom:10px}
   .sec-head img{display:block;width:auto;max-width:160px}
   .sec-head h2{margin:0;font:600 14px/1.2 'Inter',sans-serif;color:var(--ink)}
-  .sec-head .mini{width:30px;height:30px;flex:none}
+  .sec-head picture,.sec-head .qra{display:block;height:34px;width:auto}
   @media (prefers-color-scheme: dark){
     .sec-head .plate{background:#fff;border-radius:8px;padding:3px 6px}
   }
@@ -145,7 +144,7 @@
   dialog{border:0;padding:0;border-radius:20px;background:var(--surface);color:var(--ink);width:min(360px,calc(100vw - 32px));box-shadow:0 30px 70px rgba(14,44,85,.35)}
   dialog::backdrop{background:rgba(11,17,26,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
   .dlg{padding:24px}
-  .dlg .mini{width:40px;height:40px;display:block;margin-bottom:14px}
+  .dlg .mini{width:44px;height:44px;display:block;margin-bottom:14px}
   .dlg h3{margin:0 0 4px;font:600 18px/1.3 'Poppins',sans-serif}
   .dlg p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
   .dlg input[type=password]{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
@@ -166,6 +165,8 @@
     .greet{font-size:26px;margin-top:30px}
     .date{font-size:14px}
     .wordmark span{display:none}
+    .wordmark img{height:52px}
+    .hint{display:none}
     .lock-btn span{display:none}
     .lock-btn{width:36px;padding:0;justify-content:center}
     .grid{gap:12px}
@@ -177,17 +178,17 @@
     .lbl{font-size:12.5px}
   }
   @media (prefers-reduced-motion: reduce){
-    .hero-burst svg{animation:none}
+    .hero-burst img{animation:none}
     .app,.tile{transition:none}
   }
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="hero-burst" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#burst"/></svg></div>
+  <div class="hero-burst" aria-hidden="true"><img src="logos/qra-estallido.png" alt=""></div>
   <div class="wrap">
     <div class="hero-top">
-      <div class="wordmark"><b>Q<i>●</i>RA</b><span>Cirugía Vascular</span></div>
+      <div class="wordmark"><img src="logos/qra-blanco.png" alt="Q·RA"><span>Cirugía Vascular</span></div>
       <button class="lock-btn" id="lockBtn" type="button"></button>
     </div>
     <h1 class="greet" id="greet">Hola</h1>
@@ -210,7 +211,7 @@
 
 <dialog id="dlg">
   <form class="dlg" id="dlgForm" method="dialog">
-    <svg class="mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#burst"/></svg>
+    <img class="mini" src="logos/qra-estallido.png" alt="">
     <h3>Accesos protegidos</h3>
     <p>Introduce la contraseña para ver los accesos con datos sensibles.</p>
     <input type="text" name="username" value="QRA Vascular" autocomplete="username" hidden>
@@ -224,14 +225,6 @@
   </form>
 </dialog>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="burst" viewBox="0 0 120 120">
-    <g fill="#6B5A8E"><circle cx="79" cy="60" r="6.6"/><circle cx="73.4" cy="73.4" r="6.6"/><circle cx="60" cy="79" r="6.6"/><circle cx="46.6" cy="73.4" r="6.6"/><circle cx="41" cy="60" r="6.6"/><circle cx="46.6" cy="46.6" r="6.6"/><circle cx="60" cy="41" r="6.6"/><circle cx="73.4" cy="46.6" r="6.6"/></g>
-    <g fill="#007FA8"><circle cx="93" cy="60" r="5"/><circle cx="83.3" cy="83.3" r="5"/><circle cx="60" cy="93" r="5"/><circle cx="36.7" cy="83.3" r="5"/><circle cx="27" cy="60" r="5"/><circle cx="36.7" cy="36.7" r="5"/><circle cx="60" cy="27" r="5"/><circle cx="83.3" cy="36.7" r="5"/></g>
-    <g fill="#4FB3CC"><circle cx="106" cy="60" r="3.6"/><circle cx="92.5" cy="92.5" r="3.6"/><circle cx="60" cy="106" r="3.6"/><circle cx="27.5" cy="92.5" r="3.6"/><circle cx="14" cy="60" r="3.6"/><circle cx="27.5" cy="27.5" r="3.6"/><circle cx="60" cy="14" r="3.6"/><circle cx="92.5" cy="27.5" r="3.6"/></g>
-    <circle cx="60" cy="60" r="10" fill="#C92B66"/>
-  </symbol>
-</svg>
 
 <script>
 /* ===== Accesos =====
@@ -241,7 +234,7 @@
 const INSTITUCIONES = [
   {
     id:'hdlv', nombre:'Hospital de los Valles', siglas:'HDLV',
-    logo:'https://hospitaldelosvalles.com/wp-content/uploads/2025/11/brand.png', logoAlto:40, logoIncluyeNombre:false,
+    logo:'logos/hdlv.png', logoAlto:44, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Historia clínica', detalle:'SISHOS', icono:'ficha', url:'https://ahmi.hospitaldelosvalles.med.ec/sishos/index.xhtml' },
       { nombre:'Laboratorio', detalle:'Resultados · Orion Labs', icono:'lab', protegido:'lab' },
@@ -260,7 +253,7 @@ const INSTITUCIONES = [
   },
   {
     id:'sime', nombre:'SIME', siglas:'SIME',
-    logo:'https://sime.com.ec/hubfs/Marca_SIME_2025_400px.png', logoAlto:44, logoIncluyeNombre:true,
+    logo:'logos/sime.png', logoAlto:30, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Fichas médicas', detalle:'Historia clínica', icono:'ficha', url:'https://fichasmedicas.sime.com.ec/' },
       { nombre:'Agenda', detalle:'Horarios y pacientes citados', icono:'calendario', url:'https://hclinica.simeusfq.com/', claves:'horarios citas' },
@@ -268,7 +261,7 @@ const INSTITUCIONES = [
   },
   {
     id:'metro', nombre:'Hospital Metropolitano', siglas:'HM',
-    logo:'https://www.hospitalmetropolitano.org/img/public/logo-big.svg', logoAlto:28, logoIncluyeNombre:true,
+    logo:'logos/metropolitano.svg', logoAlto:28, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Portal médico', detalle:'Ingreso de médicos', icono:'ingreso', url:'https://medicos.hospitalmetropolitano.org/ingreso' },
       { nombre:'Imágenes', detalle:'Visor de estudios', icono:'imagen', url:'https://imagen.hmetro.med.ec/zfp', claves:'rx tac resonancia' },
@@ -276,7 +269,7 @@ const INSTITUCIONES = [
   },
   {
     id:'skn', nombre:'Grupo SKN', siglas:'SKN',
-    logo:'https://www.skn.ec/wp-content/uploads/2021/12/skn-logo.png', logoAlto:32, logoIncluyeNombre:true,
+    logo:'logos/skn.png', logoAlto:30, logoIncluyeNombre:true,
     accesos:[
       { nombre:'Imágenes', detalle:'Portal médico de resultados', icono:'imagen', url:'https://medicos.skn.ec/portal/', claves:'rx tac resonancia eco' },
     ]
@@ -361,10 +354,10 @@ const urlDe = a => a.url || (secretos && secretos[a.protegido]) || '';
 
 function cabecera(inst){
   if(inst.propio){
-    return `<svg class="mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#burst"/></svg><h2>${esc(inst.nombre)}</h2>`;
+    return `<picture><source srcset="logos/qra-blanco.png" media="(prefers-color-scheme: dark)"><img class="qra" src="logos/qra.png" alt="Q·RA"></picture><h2>Consultorio</h2>`;
   }
   const titulo = `<h2 class="${inst.logoIncluyeNombre ? 'sr-only' : ''}">${esc(inst.nombre)}</h2>`;
-  return `<span class="plate"><img src="${esc(inst.logo)}" alt="" style="height:${inst.logoAlto}px" referrerpolicy="no-referrer"></span>${titulo}`;
+  return `<span class="plate"><img src="${esc(inst.logo)}" alt="" style="height:${inst.logoAlto}px"></span>${titulo}`;
 }
 
 const ACCESOS = [];
