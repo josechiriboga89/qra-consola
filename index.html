@@ -105,21 +105,14 @@
   .sec{
     flex:var(--n) 1 calc(var(--n) * 104px + 40px);min-width:0;
     background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
-    padding:0 14px 12px;overflow:hidden;
+    padding:0 14px 12px;
   }
-  /* Franja del logo: blanca en modo claro y oscuro, logo centrado y de tamaño equilibrado */
-  .sec-head{
-    display:flex;align-items:center;justify-content:center;gap:12px;
-    height:84px;margin:0 -14px 12px;padding:0 20px;
-    background:#fff;border-bottom:1px solid var(--line);
-  }
-  .sec-head img{display:block;width:auto;height:var(--lh);max-width:82%}
-  .sec-head h2{margin:0;font:600 16px/1.2 'Poppins',sans-serif;color:#1B2433;letter-spacing:-.005em}
-  .sec-head .sep{width:1px;height:28px;background:#E3E8F0;flex:none}
-  @media (prefers-color-scheme: dark){
-    .sec{border-color:#1E2A3B}
-    .sec-head{background:#F6F8FB;border-bottom-color:transparent}
-  }
+  /* Encabezado: símbolo de la institución en un cuadrito + nombre */
+  .sec-head{display:flex;align-items:center;gap:12px;padding:16px 4px 4px;margin-bottom:8px}
+  .sec-logo{width:40px;height:40px;flex:none;border-radius:11px;overflow:hidden;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 1px 2px rgba(15,35,70,.06)}
+  .sec-logo img{display:block;width:30px;height:30px;object-fit:contain}
+  .sec-head h2{margin:0;font:600 15.5px/1.25 'Poppins',sans-serif;color:var(--ink);letter-spacing:-.005em}
+  @media (prefers-color-scheme: dark){ .sec-logo{border-color:transparent} }
 
   .tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
   .tile{
@@ -180,9 +173,10 @@
     .sec{flex:1 1 100%;padding:0 10px 10px}
     .sec[data-pocos]{flex:0 1 calc(50% - 6px)}
     .sec:not([data-pocos]) .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .sec-head{height:68px;margin:0 -10px 8px;padding:0 12px}
-    .sec-head img{height:calc(var(--lh) * .8)}
-    .sec-head h2{font-size:15px}
+    .sec-head{padding:14px 2px 2px;gap:10px}
+    .sec-logo{width:36px;height:36px;border-radius:10px}
+    .sec-logo img{width:27px;height:27px}
+    .sec-head h2{font-size:14.5px}
     .app{width:58px;height:58px;border-radius:17px}
     .lbl{font-size:12.5px}
   }
@@ -194,7 +188,7 @@
 </head>
 <body>
 <header class="hero">
-  <div class="hero-burst" aria-hidden="true"><img src="logos/qra-estallido.png" alt=""></div>
+  <div class="hero-burst" aria-hidden="true"><img src="logos/qra-estallido.svg" alt=""></div>
   <div class="wrap">
     <div class="hero-top">
       <div class="wordmark"><img src="logos/qra-blanco.png" alt="Q·RA"><span>Cirugía Vascular</span></div>
@@ -220,7 +214,7 @@
 
 <dialog id="dlg">
   <form class="dlg" id="dlgForm" method="dialog">
-    <img class="mini" src="logos/qra-estallido.png" alt="">
+    <img class="mini" src="logos/qra-estallido.svg" alt="">
     <h3>Accesos protegidos</h3>
     <p>Introduce tu PIN para ver los accesos con datos sensibles.</p>
     <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="PIN de 4 dígitos" aria-label="PIN de 4 dígitos" required>
@@ -242,7 +236,7 @@
 const INSTITUCIONES = [
   {
     id:'hdlv', nombre:'Hospital de los Valles', siglas:'HDLV',
-    logo:'logos/hdlv.png', aspecto:1.69, logoIncluyeNombre:true,
+    logo:'logos/iso-hdlv.png', escala:1.3,
     accesos:[
       { nombre:'Historia clínica', detalle:'SISHOS', icono:'ficha', url:'https://ahmi.hospitaldelosvalles.med.ec/sishos/index.xhtml' },
       { nombre:'Laboratorio', detalle:'Resultados · Orion Labs', icono:'lab', protegido:'lab' },
@@ -253,7 +247,7 @@ const INSTITUCIONES = [
   },
   {
     id:'consultorio', nombre:'Consultorio Q·RA', siglas:'QRA', propio:true,
-    logo:'logos/qra.png', aspecto:2.06, titulo:'Consultorio',
+    logo:'logos/iso-qra.svg', escala:1.15,
     accesos:[
       { nombre:'Reliv', detalle:'Historia clínica y facturación', icono:'pulso', url:'https://reliv.app/', claves:'facturas agenda' },
       { nombre:'Lista de espera', detalle:'LEQ · Contabilidad', icono:'lista', protegido:'leq', claves:'leq quirurgica pendientes' },
@@ -262,7 +256,7 @@ const INSTITUCIONES = [
   },
   {
     id:'sime', nombre:'SIME', siglas:'SIME',
-    logo:'logos/sime.png', aspecto:3.26, logoIncluyeNombre:true,
+    logo:'logos/iso-sime.png',
     accesos:[
       { nombre:'Fichas médicas', detalle:'Historia clínica', icono:'ficha', url:'https://fichasmedicas.sime.com.ec/' },
       { nombre:'Agenda', detalle:'Horarios y pacientes citados', icono:'calendario', url:'https://hclinica.simeusfq.com/', claves:'horarios citas' },
@@ -270,7 +264,7 @@ const INSTITUCIONES = [
   },
   {
     id:'metro', nombre:'Hospital Metropolitano', siglas:'HM',
-    logo:'logos/metropolitano.svg', aspecto:3.9, logoIncluyeNombre:true,
+    logo:'logos/iso-metropolitano.svg',
     accesos:[
       { nombre:'Portal médico', detalle:'Ingreso de médicos', icono:'ingreso', url:'https://medicos.hospitalmetropolitano.org/ingreso' },
       { nombre:'Imágenes', detalle:'Visor de estudios', icono:'imagen', url:'https://imagen.hmetro.med.ec/zfp', claves:'rx tac resonancia' },
@@ -278,7 +272,7 @@ const INSTITUCIONES = [
   },
   {
     id:'skn', nombre:'Grupo SKN', siglas:'SKN',
-    logo:'logos/skn.png', aspecto:2.83, logoIncluyeNombre:true,
+    logo:'logos/iso-skn.png',
     accesos:[
       { nombre:'Imágenes', detalle:'Portal médico de resultados', icono:'imagen', url:'https://medicos.skn.ec/portal/', claves:'rx tac resonancia eco' },
     ]
@@ -361,16 +355,9 @@ const lockBtn = document.getElementById('lockBtn');
 const hayProtegidos = INSTITUCIONES.some(i => i.accesos.some(a => a.protegido));
 const urlDe = a => a.url || (secretos && secretos[a.protegido]) || '';
 
-// Alto de cada logo para que todos ocupen la misma área (equilibrio óptico)
-const AREA_LOGO = 5600;
-const altoLogo = asp => Math.round(Math.max(30, Math.min(56, Math.sqrt(AREA_LOGO / asp))));
-
 function cabecera(inst){
-  const img = `<span class="plate"><img src="${esc(inst.logo)}" alt="" style="--lh:${altoLogo(inst.aspecto)}px"></span>`;
-  if(inst.titulo){
-    return `${img}<span class="sep" aria-hidden="true"></span><h2>${esc(inst.titulo)}</h2>`;
-  }
-  return `${img}<h2 class="${inst.logoIncluyeNombre ? 'sr-only' : ''}">${esc(inst.nombre)}</h2>`;
+  const ajuste = inst.escala ? ` style="transform:scale(${inst.escala})"` : '';
+  return `<span class="sec-logo"><img src="${esc(inst.logo)}" alt=""${ajuste}></span><h2>${esc(inst.nombre)}</h2>`;
 }
 
 const ACCESOS = [];
@@ -392,13 +379,9 @@ function render(){
     return `<section class="sec" style="--n:${visibles.length}" data-id="${inst.id}"${visibles.length <= 2 ? ' data-pocos' : ''}><header class="sec-head">${cabecera(inst)}</header><div class="tiles">${tiles}</div></section>`;
   }).join('');
 
-  // Si un logo no carga, se muestra el nombre de la institución en texto
-  gridEl.querySelectorAll('.plate img').forEach(img => {
-    const fallo = () => {
-      const h2 = img.closest('.sec-head').querySelector('h2');
-      h2.classList.remove('sr-only');
-      img.parentElement.remove();
-    };
+  // Si un símbolo no carga, se oculta su cuadrito y queda el nombre
+  gridEl.querySelectorAll('.sec-logo img').forEach(img => {
+    const fallo = () => img.parentElement.remove();
     if(img.complete && img.naturalWidth === 0) fallo();
     else img.addEventListener('error', fallo, { once:true });
   });
